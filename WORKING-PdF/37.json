@@ -1,0 +1,42 @@
+[
+    {
+        "page": 361,
+        "text": "Your First Neural Network\nTensorFlow is an open-source deep learning library developed by Google. It’s\nwidely used in industry and academia for building and training machine learning\nmodels. TensorFlow 2.0 brought significant improvements in ease of use, especially\nwith eager execution and tight integration with Keras.\nIn this tutorial, we’ll create a simple neural network that learns to classify\nhandwritten digits using the MNIST dataset. This dataset contains 28x28 grayscale\nimages of digits from 0 to 9.\nKey Features of TensorFlow 2.0\nEager execution by default (no more complex session graphs!)\nKeras as the official high-level API (tf.keras)\nBetter debugging and simplicity\nGreat for both beginners and professionals\nWhat is a Neural Network?\nA neural network is a collection of layers that learn to map input data to outputs.\nThink of layers as filters that extract meaningful patterns. Each layer applies\ntransformations using weights and activation functions.\nInstallation\n• \n• \n• \n• \npip install tensorflow"
+    },
+    {
+        "page": 362,
+        "text": "Importing Required Libraries\nLoading and Preparing the Data\nBuilding a Simple Neural Network\nimport tensorflow as tf\nfrom tensorflow.keras.models import Sequential\nfrom tensorflow.keras.layers import Dense, Flatten\nfrom tensorflow.keras.datasets import mnist\nfrom tensorflow.keras.utils import to_categorical\n# Load the data\n(x_train, y_train),(x_test, y_test)= mnist.load_data()\n# Normalize the input data\nx_train = x_train /255.0\nx_test = x_test /255.0\n# One-hot encode the labels\ny_train = to_categorical(y_train,10)\ny_test = to_categorical(y_test,10)\nmodel = Sequential([\n    Flatten(input_shape=(28,28)), # 28x28 images to 784 input features\n    Dense(128, activation='relu'), # Hidden layer with 128 neurons\n    Dense(10, activation='softmax') # Output layer for 10 classes\n])"
+    },
+    {
+        "page": 363,
+        "text": "Compiling the Model\nTraining the Model\nEvaluating the Model\nmodel.compile(\n    optimizer='adam',\n    loss='categorical_crossentropy',\n    metrics=['accuracy']\n)\nmodel.fit(x_train, y_train, epochs=5, batch_size=32)\ntest_loss, test_acc = model.evaluate(x_test, y_test)\nprint(f\"Test accuracy: {test_acc:.4f}\")"
+    },
+    {
+        "page": 364,
+        "text": "Web Development for Data Scientists\nWhy Learn Web Development as a Data Scientist?\nMost data science work involves exploring datasets, building models, and\nanalyzing results. However, in many real-world situations, the value of your work\nincreases significantly when others can interact with it. Web development provides\na way to make your models and insights accessible through simple user interfaces\nor APIs.\nEven a basic understanding of web technologies allows you to:\nPresent your results beyond notebooks\nCreate simple forms to collect user input\nServe your machine learning models via a web application\nShare interactive visualizations or summaries\nHow Much Web Development is Enough?\nAs a data scientist, you do not need to become a full-stack web developer. Instead,\nit’s more practical to focus on a few key skills that complement your existing\nworkflow:\nHTML to create and structure web pages\nCSS to control the appearance and layout\nFlask (Python Framework) to build lightweight web applications and APIs\nThese skills are sufficient for creating interfaces where users can interact with your\nmodels or view results dynamically.\n• \n• \n• \n• \n• \n• \n• "
+    },
+    {
+        "page": 365,
+        "text": "A Practical Approach\nThis course introduces just enough web development to support your work as a\ndata scientist. The goal is to help you understand how to connect the outputs of\nyour models with simple, user-friendly web interfaces using tools you’re already\ncomfortable with—primarily Python.\nWe will begin with foundational concepts like HTML and CSS, and then move to\nusing Flask for building basic applications."
+    },
+    {
+        "page": 366,
+        "text": "HTML for Data Scientists\nWhat is HTML?\nHTML (HyperText Markup Language) is the standard language used to define the\nstructure of web pages. It tells the browser how to display content like text, forms,\nbuttons, and tables.\nAs a data scientist, you can use HTML to:\nCreate forms that take input from users\nDisplay model results on a page\nStructure information clearly\nBasic HTML Elements\nPage Structure\n• \n• \n• \n<!DOCTYPE html>\n<html>\n<head>\n<title>My Web App</title>\n</head>\n<body>\n<!-- Content goes here -->\n</body>\n</html>"
+    },
+    {
+        "page": 367,
+        "text": "Headings and Paragraphs\nForms and Inputs\nDisplaying Tables\nSummary\nYou only need to learn a small set of HTML tags to create basic interfaces:\nStructural: <html>, <head>, <body>\nText: <h1> to <h6>, <p>, <span>\nForms: <form>, <input>, <button>\nTables: <table>, <tr>, <td>, <th>\n<h1>Model Results</h1>\n<p>This page shows the output of a machine learning model.</p>\n<form action=\"/predict\" method=\"post\">\n<label for=\"feature\">Enter a value:</label>\n<inputtype=\"text\" name=\"feature\"id=\"feature\">\n<button type=\"submit\">Predict</button>\n</form>\n<table>\n<tr>\n<th>Feature</th>\n<th>Value</th>\n</tr>\n<tr>\n<td>Age</td>\n<td>29</td>\n</tr>\n</table>\n• \n• \n• \n• "
+    },
+    {
+        "page": 368,
+        "text": "This is enough to build simple pages that collect input and display results. You will\nconnect these pages with Python using Flask in later lessons."
+    },
+    {
+        "page": 369,
+        "text": "CSS for Data Scientists\nWhat is CSS?\nCSS (Cascading Style Sheets) is used to control the appearance of HTML elements.\nIt allows you to change fonts, colors, spacing, and layout.\nFor data scientists, CSS helps make basic web interfaces more readable and user-\nfriendly. Even a few lines of CSS can make your pages easier to use.\nWays to Use CSS\nInline CSS (directly in the HTML tag)\nInternal CSS (inside a <style> block)\n<p style=\"color: green;\">Prediction Successful</p>\n<head>\n<style>\n    body {\n      font-family: Arial, sans-serif;\n      margin: 40px;\n}\ninput{\n      padding: 5px;\n      margin-bottom: 10px;\n}\n    button {\n      background-color:#007BFF;\n      color: white;\n      border: none;"
+    },
+    {
+        "page": 370,
+        "text": "Common CSS Properties\nProperty What it does\ncolor Text color\nbackground Background color\nmargin Space outside the element\npadding Space inside the element\nfont-size Size of the text\nborder Adds a border around elements\ntext-align Aligns text (left, center, right)\nExample\nWith the internal CSS above, this form will have padding and better spacing.\n      padding: 8px 12px;\n}\n</style>\n</head>\n<body>\n<h1>Prediction Result</h1>\n<form>\n<inputtype=\"text\" placeholder=\"Enter value\">\n<button type=\"submit\">Submit</button>\n</form>\n</body>"
+    }
+]

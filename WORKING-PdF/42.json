@@ -1,0 +1,42 @@
+[
+    {
+        "page": 411,
+        "text": "Tracking & Managing Changes\nChecking Status\nThe most important diagnostic command in Git:\nThis tells you:\nWhich branch you’re on\nWhat files are modified\nWhat files are staged\nWhat files are untracked\nStatus States\ngit status\n• \n• \n• \n• \n# Untracked (new file)\nUntracked files:\n  newfile.txt\n# Modified (changed but not staged)\nChanges not staged for commit:\n  modified: existing.txt\n# Staged (ready to commit)\nChanges to be committed:\n  new file: newfile.txt\n  modified: existing.txt\nCodeWithHarry\n"
+    },
+    {
+        "page": 412,
+        "text": "Viewing Changes\nSee Unstaged Changes\nShows what you’ve changed but haven’t staged yet.\nSee Staged Changes\nShows what will go into your next commit.\nSee Changes Between Commits\nCompares the last commit with the current one.\nUndoing Changes\nGit provides several ways to undo changes depending on where they are:\n1. Discard Working Directory Changes\nTo restore a file to its last committed state:\nOr for all files:\ngit diff\ngit diff --staged\ngit diff HEAD~1 HEAD\ngit restore file.txt\ngit restore .\nCodeWithHarry\n"
+    },
+    {
+        "page": 413,
+        "text": "Warning: This permanently discards uncommitted changes!\n2. Unstage Files\nTo remove files from staging area but keep changes:\nOr the older syntax:\n3. Amend the Last Commit\nForgot to include a file or want to change the commit message?\n4. Reset to a Previous Commit\nSoft Reset (keeps changes in staging):\nMixed Reset (keeps changes in working directory):\nHard Reset (discards all changes):\ngit restore --staged file.txt\ngit reset HEAD file.txt\n# Stage the forgotten file\ngit add forgotten.txt\n# Amend the previous commit\ngit commit --amend -m \"New commit message\"\ngit reset --soft HEAD~1\ngit reset HEAD~1\nCodeWithHarry\n"
+    },
+    {
+        "page": 414,
+        "text": "Warning:--hard permanently deletes uncommitted work!\nIgnoring Files\nNot all files should be tracked by Git (e.g., passwords, compiled files, system files).\nCreating .gitignore\nCreate a .gitignore file in your repository root:\nCommon .gitignore Patterns\ngit reset --hard HEAD~1\ntouch .gitignore\n# Ignore specific files\nsecret.txt\nconfig.env\n# Ignore file types\n*.log\n*.tmp\n*.cache\n# Ignore directories\nnode_modules/\nbuild/\ndist/\n# Ignore files in any directory\n**/*.bak\nCodeWithHarry\n"
+    },
+    {
+        "page": 415,
+        "text": "Global .gitignore\nSet up a global ignore file for all repositories:\nCommon .gitignore Templates\nFor Node.js projects:\nFor Python projects:\nFor IDE/Editor files:\n# Exception: Track this file even if ignored\n!important.log\ngit config --global core.excludesfile ~/.gitignore_global\nnode_modules/\nnpm-debug.log\n.env\ndist/\n*.log\n__pycache__/\n*.py[cod]\n*$py.class\nvenv/\n.env\n*.egg-info/\n.vscode/\n.idea/\n*.swp\n.DS_Store\nThumbs.db\nCodeWithHarry\n"
+    },
+    {
+        "page": 416,
+        "text": "Removing Files from Git\nRemove File from Repository and Disk\nRemove File from Repository but Keep on Disk\nThis is useful when you accidentally committed a file that should be ignored.\nMoving/Renaming Files\nGit tracks file movements:\nThis is equivalent to:\ngit rm file.txt\ngit commit -m \"Remove file.txt\"\ngit rm --cached file.txt\ngit commit -m \"Stop tracking file.txt\"\ngit mv oldname.txt newname.txt\ngit commit -m \"Rename oldname.txt to newname.txt\"\nmv oldname.txt newname.txt\ngit rm oldname.txt\ngit add newname.txt\nCodeWithHarry\n"
+    },
+    {
+        "page": 417,
+        "text": "Practical Examples\nExample 1: Fixing a Mistake\nExample 2: Cleaning Up Working Directory\n# You accidentally staged a file\ngit add passwords.txt\n# Unstage it\ngit restore --staged passwords.txt\n# Add it to .gitignore\necho \"passwords.txt\">>.gitignore\n# Stage and commit .gitignore\ngit add .gitignore\ngit commit -m \"Add .gitignore to exclude sensitive files\"\n# See what's changed\ngit status\n# Review the changes\ngit diff\n# Discard changes to a specific file\ngit restore style.css\n# Or discard all changes\ngit restore .\nCodeWithHarry\n"
+    },
+    {
+        "page": 418,
+        "text": "Command Summary\nCommand Description\ngit status Show working tree status\ngit diff Show unstaged changes\ngit diff --staged Show staged changes\ngit restore [file] Discard working directory changes\ngit restore --staged [file]Unstage files\ngit reset --soft HEAD~1 Undo last commit, keep changes staged\ngit reset HEAD~1 Undo last commit, keep changes unstaged\ngit reset --hard HEAD~1 Undo last commit, discard changes\ngit rm [file] Remove file from repository\ngit rm --cached [file] Stop tracking file\ngit mv [old] [new] Rename/move file\nExercise\nCreate a new repository with several files\nMake changes to multiple files\nUse git status and git diff to review changes\nStage only some changes\nCreate a .gitignore file and add patterns\nPractice undoing changes with git restore\nTry amending a commit with git commit --amend\nExperiment with different reset options (be careful with --hard!)\nChallenge: Create a file with sensitive data, commit it, then properly remove it from\nhistory and add it to .gitignore.\n1. \n2. \n3. \n4. \n5. \n6. \n7. \n8. \nCodeWithHarry\n"
+    },
+    {
+        "page": 419,
+        "text": "Branching & Merging\nWhy Branches Matter\nBranches allow you to:\nWork on features without affecting the main code\nExperiment safely\nCollaborate without conflicts\nMaintain multiple versions of your project\nThink of branches as parallel universes of your code.\nUnderstanding Branches\nWhat is a Branch?\nA branch is a movable pointer to a commit. The default branch is usually called \nmain (or master in older repositories).\nView Current Branch\nThe asterisk (*) shows your current branch:\n• \n• \n• \n• \ngit branch\n* main\n  feature-login\n  bugfix-header\nCodeWithHarry\n"
+    },
+    {
+        "page": 420,
+        "text": "View All Branches (Including Remote)\nCreating and Switching Branches\nCreate a New Branch\nSwitch to a Branch\nOr with the newer command:\nCreate and Switch in One Command\nOr:\ngit branch -a\ngit branch feature-navbar\ngit checkout feature-navbar\ngit switch feature-navbar\ngit checkout -b feature-navbar\ngit switch -c feature-navbar\nCodeWithHarry\n"
+    }
+]

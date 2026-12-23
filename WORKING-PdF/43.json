@@ -1,0 +1,42 @@
+[
+    {
+        "page": 421,
+        "text": "Working with Branches\nMaking Changes on a Branch\nSwitching Between Branches\nMerging Branches\nFast-Forward Merge\nWhen there are no divergent commits, Git simply moves the pointer forward:\n# Create and switch to new branch\ngit checkout -b feature-login\n# Make changes\necho \"Login form\"> login.html\ngit add login.html\ngit commit -m \"Add login form\"\n# Your changes exist only on this branch\n# Switch back to main\ngit checkout main\n# login.html doesn't exist here!\n# Switch back to feature branch\ngit checkout feature-login\n# login.html is back!\n# On main branch\ngit checkout main\nCodeWithHarry\n"
+    },
+    {
+        "page": 422,
+        "text": "Output:\nThree-Way Merge\nWhen branches have diverged, Git creates a merge commit:\nGit will open an editor for the merge commit message.\nResolving Merge Conflicts\nConflicts occur when the same lines are changed in different branches.\nWhat a Conflict Looks Like\nOutput:\n# Merge feature branch\ngit merge feature-navbar\nFast-forward\n navbar.html |10++++++++++\n1file changed,10 insertions(+)\ngit checkout main\ngit merge feature-login\ngit merge feature-branch\nAuto-merging index.html\nCONFLICT (content): Merge conflict in index.html\nAutomatic merge failed; fix conflicts and then commit the result.\nCodeWithHarry\n"
+    },
+    {
+        "page": 423,
+        "text": "Conflict Markers in File\nResolving Conflicts\nOpen the conflicted file\nDecide which changes to keep\nRemove conflict markers\nStage and commit\nConflict Resolution Strategies\nUnderstanding “ours” and “theirs”:\nDuring a merge conflict, Git uses specific terminology: - “ours” = The branch you’re\ncurrently on (the branch you’re merging INTO) - “theirs” = The branch you’re\nmerging FROM (the incoming changes)\nKeep current branch changes (ours):\nThis keeps the version from your current branch, discarding all changes from the\nincoming branch. Works properly when: - You’re certain your current branch has\nthe correct implementation - The incoming changes are outdated or incorrect -\nYou want to maintain consistency with other files in your branch\nKeep incoming branch changes (theirs):\n<<<<<<< HEAD\n<h1>Welcome to Our Site</h1>\n=======\n<h1>Welcome to My Website</h1>\n>>>>>>> feature-branch\n1. \n2. \n3. \n4. \n# After editing the file\ngit add index.html\ngit commit -m \"Resolve merge conflict in index.html\"\ngit checkout --ours index.html\nCodeWithHarry\n"
+    },
+    {
+        "page": 424,
+        "text": "This accepts all changes from the branch you’re merging, discarding your current\nbranch’s version. Works properly when: - The incoming branch has the most up-to-\ndate or correct version - Your current changes are no longer needed - You want to\nfully adopt the incoming implementation\nImportant Note: These commands work ONLY during an active merge conflict.\nThey replace the entire file with either version, not individual conflict sections.\nUse a merge tool:\nBranch Management\nDelete a Branch\nAfter merging, you can delete the branch:\nRename a Branch\ngit checkout --theirs index.html\ngit mergetool\n# Delete local branch\ngit branch -d feature-navbar\n# Force delete (if not merged)\ngit branch -D feature-navbar\n# Rename current branch\ngit branch -m new-name\n# Rename a different branch\ngit branch -m old-name new-name\nCodeWithHarry\n"
+    },
+    {
+        "page": 425,
+        "text": "List Merged/Unmerged Branches\nBranching Strategies\nFeature Branch Workflow\nHotfix Workflow\n# Show merged branches\ngit branch --merged\n# Show unmerged branches\ngit branch --no-merged\n# 1. Create feature branch\ngit checkout -b feature-shopping-cart\n# 2. Work on feature\n# ... make commits ...\n# 3. Merge back to main\ngit checkout main\ngit merge feature-shopping-cart\n# 4. Delete feature branch\ngit branch -d feature-shopping-cart\n# 1. Create hotfix from main\ngit checkout main\ngit checkout -b hotfix-security\n# 2. Fix the issue\n# ... make changes ...\ngit commit -m \"Fix security vulnerability\"\nCodeWithHarry\n"
+    },
+    {
+        "page": 426,
+        "text": "Visualizing Branches\nSee Branch Graph\nOutput:\nSee Branch Divergence\nShows commits in feature-branch that aren’t in main.\nBest Practices\nKeep branches focused - One feature per branch\n# 3. Merge to main\ngit checkout main\ngit merge hotfix-security\n# 4. Also merge to develop if exists\ngit checkout develop\ngit merge hotfix-security\ngit log --graph --oneline --all\n* 3a4f5d6 (HEAD -> main) Merge feature-login\n|\\\n|* 8b9c0d1 (feature-login) Add login form\n*| 7e2f3a5 Update homepage\n|/\n* 1d2e3f4 Initial commit\ngit log main..feature-branch\n1. \nCodeWithHarry\n"
+    },
+    {
+        "page": 427,
+        "text": "Use descriptive names - feature-user-auth not new-stuff\nDelete merged branches - Keep repository clean\nMerge regularly - Don’t let branches diverge too much\nTest before merging - Ensure branch works correctly\nCommon Branch Naming Conventions\nfeature/ - New features (feature/user-login)\nbugfix/ - Bug fixes (bugfix/header-alignment)\nhotfix/ - Urgent production fixes (hotfix/security-patch)\nrelease/ - Release preparation (release/v2.0)\nchore/ - Maintenance tasks (chore/update-dependencies)\nCommand Summary\nCommand Description\ngit branch List branches\ngit branch [name] Create branch\ngit checkout [branch] Switch branch\ngit checkout -b [branch] Create and switch\ngit switch [branch] Switch branch (newer)\ngit switch -c [branch] Create and switch (newer)\ngit merge [branch] Merge branch into current\ngit branch -d [branch] Delete branch\ngit branch -m [new-name] Rename branch\ngit log --graph --oneline --allVisualize branches\n2. \n3. \n4. \n5. \n• \n• \n• \n• \n• \nCodeWithHarry\n"
+    },
+    {
+        "page": 428,
+        "text": "Practice Exercise\nCreate a new repository\nCreate a file main.txt with “Main branch content”\nCreate a branch called feature-a\nAdd a file feature-a.txt and commit\nSwitch back to main\nCreate another branch feature-b from main\nAdd a file feature-b.txt and commit\nMerge feature-a into main\nMerge feature-b into main\nCreate a conflict intentionally and resolve it\nAdvanced: Try rebasing instead of merging to maintain a linear history.\n1. \n2. \n3. \n4. \n5. \n6. \n7. \n8. \n9. \n10. \nCodeWithHarry\n"
+    },
+    {
+        "page": 429,
+        "text": "Essential Remote Repository Commands\nConnecting to Remotes\nView Remotes\nAdd Remote\nChange Remote URL\nCore Operations\nClone Repository\nPush Changes\ngit remote -v\ngit remote add origin https://github.com/username/repository.git\ngit remote set-url origin https://github.com/username/new-repo.git\ngit clone https://github.com/username/repository.git\n# First push (set upstream)\ngit push -u origin main\nCodeWithHarry\n"
+    },
+    {
+        "page": 430,
+        "text": "Pull Changes\nFetch Changes\nBranch Management\nList Remote Branches\nDelete Remote Branch\n# Regular push\ngit push\n# Push specific branch\ngit push origin branch-name\n# Pull (fetch + merge)\ngit pull\n# Pull specific branch\ngit pull origin branch-name\n# Fetch without merging\ngit fetch\n# Fetch all remotes\ngit fetch --all\ngit branch -r\ngit push origin --delete branch-name\nCodeWithHarry\n"
+    }
+]

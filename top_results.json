@@ -1,0 +1,22 @@
+[
+  {
+    "page": 103,
+    "text": "Getting Started with Pandas\nWhat is Pandas?\nPandas is a powerful, open-source Python library used for data manipulation, \ncleaning, and analysis. It provides two main data structures:\nSeries: A one-dimensional labeled array\nDataFrame: A two-dimensional labeled table (like an Excel sheet or SQL table)\nPandas makes working with structured data fast, expressive, and flexible.\nIf you’re working with tables, spreadsheets, or CSVs in Python—Pandas is\nyour best friend.\nWhy Use Pandas?\nTask Without Pandas With Pandas\nLoad a CSV open() + loops pd.read_csv()\nFilter rows Custom loop logic df[df[\"col\"] > 5]\nGroup & summarize Manual aggregation df.groupby()\nMerge two datasets Nested loops pd.merge()\nPandas saves time, reduces code, and increases readability.\nInstalling Pandas\nInstall via pip:\n• \n• \n• "
+  },
+  {
+    "page": 104,
+    "text": "Or using conda (recommended if you’re using Anaconda):\nImporting Pandas\npd is the standard alias used by the data science community.\nPandas vs Excel vs SQL vs NumPy\nTool Strengths Weaknesses\nExcel Easy UI, great for small dataSlow, manual, not scalable\nSQL Efficient querying of big\ndata\nNot ideal for transformation\nlogic\nNumPy Fast, low-level array\noperations\nNo labels, harder for tabular\ndata\nPandas Label-aware, fast, flexibleSlightly steep learning curve\nPandas bridges the gap between NumPy performance and Excel-like usability.\nPandas is built on top of NumPy.\nSummary\nUse Pandas when working with structured data.\npip install pandas\nconda install pandas\nimport pandas as pd\n• "
+  },
+  {
+    "page": 105,
+    "text": "It’s the Swiss Army knife of data science.\nCore Data Structures in Pandas\nPandas is built on two main data structures:\nSeries → One-dimensional (like a single column in Excel)\nDataFrame → Two-dimensional (like a full spreadsheet or SQL table)\nSeries — 1D Labeled Array\nA Series is like a list with labels (index).\nOutput:\nNotice the automatic index: 0, 1, 2, 3\nYou can also define a custom index:\n• \n1. \n2. \nimport pandas as pd\ns = pd.Series([10,20,30,40])\nprint(s)\n0 10\n1 20\n2 30\n3 40\ndtype: int64\ns = pd.Series([10,20,30], index=[\"a\",\"b\",\"c\"])"
+  },
+  {
+    "page": 106,
+    "text": "A pandas.Series may look similar to a Python dictionary because both store data\nwith labels, but a Series offers much more. Unlike a dictionary, a Series supports\nfast vectorized operations, automatic index alignment during arithmetic, and\nhandles missing data using NaN. It also allows both label-based and position-\nbased access, and integrates seamlessly with the pandas ecosystem, especially\nDataFrames. While a dictionary is great for simple key–value storage, a Series is\nbetter suited for data analysis and manipulation tasks where performance,\nflexibility, and built-in functionality matter.\nDataFrame — 2D Labeled Table\nA DataFrame is like a dictionary of Series — multiple columns with labels.\nOutput:\nEach column in a DataFrame is a Series.\ndata ={\n\"name\":[\"Alice\",\"Bob\",\"Charlie\"],\n\"age\":[25,30,35],\n\"city\":[\"Delhi\",\"Mumbai\",\"Bangalore\"]\n}\ndf = pd.DataFrame(data)\nprint(df)\n     name  age      city\n0   Alice   25     Delhi\n1     Bob   30    Mumbai\n2  Charlie   35  Bangalore"
+  },
+  {
+    "page": 108,
+    "text": "Both come with index and are the heart of Pandas\nCreating DataFrames\nLet’s look at different ways to create a Pandas DataFrame — the core data\nstructure you’ll be using 90% of the time in data science.\nFrom Python Lists\nFrom Dictionary of Lists\nMost common and readable format:\n• \nimport pandas as pd\ndata =[\n[\"Alice\",25],\n[\"Bob\",30],\n[\"Charlie\",35]\n]\ndf = pd.DataFrame(data, columns=[\"Name\",\"Age\"])\nprint(df)\ndata ={\n\"Name\":[\"Alice\",\"Bob\",\"Charlie\"],\n\"Age\":[25,30,35]\n}\ndf = pd.DataFrame(data)"
+  }
+]

@@ -1,0 +1,42 @@
+[
+    {
+        "page": 191,
+        "text": "Pattern Meaning\n'%ar%' Contains “ar”\n'R____' 5-letter name starting with R\n'____-__-05' Dates with day = 05\n"
+    },
+    {
+        "page": 192,
+        "text": "How to Update Data in a MySQL Table\nToday we will learn about how to modify existing data in a table using the UPDATE\nstatement. We will see how to use the SET keyword and how to use the WHERE\nclause to target specific rows.\n1. Basic Syntax\nUPDATE: Specifies the table you want to modify.\nSET: Assigns new values to columns.\nWHERE: Filters which rows should be updated. Always include a WHERE\nclause unless you want to update all rows.\n2. Example Table\nAssume the following student table:\nid name age grade\n1 Ayesha Khan 16 10th\n2 Ravi Sharma 17 11th\n3 Meena Joshi 15 9th\nUPDATE table_name\nSET column1 = value1, column2 = value2,...\nWHERE condition;\n• \n• \n• \n"
+    },
+    {
+        "page": 193,
+        "text": "3. Update a Single Row\nExample: Change the grade of student with id = 2 to 12th\n4. Update Multiple Columns\nExample: Change \nage to 17 and grade to ‘10th’ for id = 3\n5. Update All Rows\nBe careful when updating without a WHERE clause.\nExample: Set all students to age 18\nWarning: This will modify every row in the table.\nUPDATE student\nSET grade ='12th'\nWHERE id=2;\nUPDATE student\nSET age =17, grade ='10th'\nWHERE id=3;\nUPDATE student\nSET age =18;\n"
+    },
+    {
+        "page": 194,
+        "text": "6. Conditional Update with Comparison Operators\nExample: Promote all students in 9th grade to 10th grade\nExample: Increase age by 1 for students younger than 18\n7. Update Using IS NULL\nExample: Set default grade to ‘Unknown’ where grade is NULL\n8. Verify the Update\nTo check the results:\nUPDATE student\nSET grade ='10th'\nWHERE grade ='9th';\nUPDATE student\nSET age = age +1\nWHERE age <18;\nUPDATE student\nSET grade ='Unknown'\nWHERE grade IS NULL;\nSELECT * FROM student;\n"
+    },
+    {
+        "page": 195,
+        "text": "How to Delete Data in a MySQL Table\nThis guide explains how to remove records from a table using the DELETE\nstatement. It covers deleting specific rows using the WHERE clause and the\nconsequences of deleting all rows.\n1. Basic Syntax\nDELETE FROM: Specifies the table from which to remove rows.\nWHERE: Filters which rows should be deleted.\nImportant: If you omit the WHERE clause, all rows in the table will be deleted.\n2. Example Table\nAssume the following student table:\nid name age grade\n1 Ayesha Khan 16 10th\n2 Ravi Sharma 17 12th\n3 Meena Joshi 15 9th\nDELETE FROM table_name\nWHERE condition;\n• \n• \n"
+    },
+    {
+        "page": 196,
+        "text": "3. Delete a Specific Row\nExample: Delete student with id = 2\n4. Delete Rows Based on a Condition\nExample: Delete all students in 9th grade\n5. Delete Rows Using Comparison Operators\nExample: Delete all students younger than 16\n6. Delete Rows Where a Column is NULL\nExample: Delete students with no grade assigned\nDELETE FROM student\nWHERE id=2;\nDELETE FROM student\nWHERE grade ='9th';\nDELETE FROM student\nWHERE age <16;\nDELETE FROM student\nWHERE grade IS NULL;\n"
+    },
+    {
+        "page": 197,
+        "text": "7. Delete All Rows (Use with Caution)\nExample: Remove all data from the student table\nThis deletes all rows but retains the table structure.\n8. Completely Remove the Table\nTo delete the table itself (not just the data), use:\nThis removes both the data and the table structure.\n9. Verify After Deletion\nCheck the contents of the table:\nDELETE FROM student;\nDROP TABLE student;\nSELECT * FROM student;\n"
+    },
+    {
+        "page": 198,
+        "text": "MySQL Tutorial: AUTOCOMMIT,\nCOMMIT, and ROLLBACK\nNow, we will explore how MySQL handles transactions using the AUTOCOMMIT, \nCOMMIT, and ROLLBACK statements. Understanding these is essential for\nmaintaining data integrity in your databases, especially in data science workflows\nwhere large and complex data operations are common.\nWhat is a Transaction?\nA transaction is a sequence of one or more SQL statements that are executed as a\nsingle unit. A transaction has four key properties, known as ACID:\nAtomicity: All or nothing.\nConsistency: Valid state before and after.\nIsolation: Transactions do not interfere.\nDurability: Changes persist after commit.\nAUTOCOMMIT\nBy default, MySQL runs in autocommit mode. This means that every SQL\nstatement is treated as a separate transaction and is committed automatically right\nafter it is executed.\nCheck Autocommit Status\n• \n• \n• \n• \nSELECT @@autocommit;\n"
+    },
+    {
+        "page": 199,
+        "text": "Disable Autocommit\nThis allows you to group multiple statements into a transaction manually.\nEnable Autocommit\nCOMMIT\nThe COMMIT statement is used to permanently save all the changes made in the\ncurrent transaction.\nExample\nOnce committed, the changes are visible to other sessions and are stored\npermanently in the database.\nROLLBACK\nThe ROLLBACK statement is used to undo changes made in the current transaction.\nIt is useful if something goes wrong or a condition is not met.\nSET autocommit =0;\nSET autocommit =1;\nSTART TRANSACTION;\nUPDATE accounts SET balance = balance -100 WHERE id=1;\nUPDATE accounts SET balance = balance +100 WHERE id=2;\nCOMMIT;\n"
+    },
+    {
+        "page": 200,
+        "text": "Example\nAfter a rollback, all changes since the start of the transaction are discarded.\nSummary Table\nStatement Description\nAUTOCOMMIT Automatically commits every query\nSET autocommit = 0 Disables autocommit mode\nCOMMIT Saves all changes in a transaction\nROLLBACK Reverts all changes in a transaction\nBest Practices\nAlways use transactions when performing multiple related operations.\nDisable autocommit when working with critical data updates.\nRollback if any step in your transaction fails.\nTest your transactions thoroughly before running them on production data.\nSTART TRANSACTION;\nUPDATE accounts SET balance = balance -100 WHERE id=1;\n-- An error or condition check fails here\nROLLBACK;\n• \n• \n• \n• \n"
+    }
+]

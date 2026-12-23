@@ -1,0 +1,42 @@
+[
+    {
+        "page": 291,
+        "text": "Machines love that kind of help.\nThe more labeled examples they see, the better they get.\nWhen It Fails\nBut here’s the problem: What if you don’t have labels?\nWhat if no one told you what was a cat or a dog?\nThen the machine is on its own. That’s a whole different style of learning — and\nwe’ll cover that in the next lesson.\nFor now, just remember:\nSupervised learning is like a student with a stack of flashcards and a teacher by\ntheir side.\nWatch. Learn. Practice. Repeat.\nThat’s how machines — and humans — get smarter."
+    },
+    {
+        "page": 292,
+        "text": "Unsupervised Learning — Explained like\nyou’re 10\nImagine this.\nYou’re dropped in a brand new city.\nNo guide. No map. No translator.\nYou walk the streets, look at people, try the food, hear the language — and start\nfiguring things out on your own.\nYou notice some people are always in suits, rushing into glass buildings.\nOthers wear aprons and hang around food stalls.\nSome are in uniforms, directing traffic.\nYou don’t know their job titles.\nNo one told you.\nBut your brain starts grouping them: office workers, chefs, police officers.\nThat… is unsupervised learning.\nSo, What’s Unsupervised Learning?\nIt’s learning… without answers.\nThere’s no teacher. No labels. No one telling the machine what’s right or wrong.\nYou just give the machine a pile of data and say,\n“Go figure it out.”\nFind patterns. Find structure. Group things. Compress the chaos."
+    },
+    {
+        "page": 293,
+        "text": "Why Is It Called “Unsupervised”?\nSimple — because there’s no supervision.\nNo labels. No answers.\nJust the data.\nThe machine is flying blind, using math and curiosity to group things that look\nsimilar.\nLike organizing a bunch of random photos without knowing who or what is in\nthem.\nA Real-World Example: Customer Segmentation\nLet’s say you run an online store.\nYou have thousands of customers. You don’t know much about them — but you\nhave their behavior:\nWhat they buy\nHow often they visit\nHow much they spend\nUsing unsupervised learning, your system might group them like this:\nBargain hunters\nBig spenders\nNight-time browsers\nNo one gave the machine these labels.\nIt discovered them.\nNow you can offer deals to one group, loyalty perks to another. Smart, right?\n• \n• \n• \n• \n• \n• "
+    },
+    {
+        "page": 294,
+        "text": "The Usual Algorithms (No Memorizing Needed)\nHere are some common ones:\nK-means Clustering – Groups similar things into “clusters”\nHierarchical Clustering – Builds a family tree of data\nPCA (Principal Component Analysis) – Compresses big messy data into\nsimpler form\nThese are just tools. The idea is the same:\n“I don’t know what this is. But let’s find what’s similar.”\nSherlock Holmes Was Unsupervised\nThink about it.\nSherlock shows up at a crime scene. No one tells him what happened.\nHe looks at clues, gathers data, and starts seeing patterns others miss.\nThat’s classic unsupervised thinking.\nMachines are doing the same thing — but with numbers, not footprints.\nWhen Do We Use It?\nWhen we don’t have labeled data\nWhen we want to discover hidden patterns\nWhen we want to explore before making decisions\nIt’s not always accurate, but it’s insanely useful.\n• \n• \n• \n• \n• \n• "
+    },
+    {
+        "page": 295,
+        "text": "Reinforcement Learning — Explained\nlike you’re 10\nPicture this.\nA small robot is standing in front of a maze.\nThe goal? Reach the exit.\nThe robot doesn’t have a map. No one tells it where to go.\nSo it takes a step forward… hits a wall.\nOuch.\nIt takes a step to the right… nothing happens.\nTakes another step… and the floor lights up.\nA reward.\nThe robot starts smiling (well, in code) — it’s learning.\nThat’s reinforcement learning.\nSo, What Is Reinforcement Learning?\nIt’s learning by doing.\nBy trying.\nBy failing.\nBy getting rewards — or punishments — and figuring out what works.\nIt’s the kind of learning we all do naturally.\nWhen a kid touches a hot pan — they learn not to do it again.\nWhen a dog gets a treat for sitting — it starts sitting a lot more.\nMachines can do the same."
+    },
+    {
+        "page": 296,
+        "text": "Why “Reinforcement”?\nBecause every action gets feedback.\nPositive or negative.\nThat feedback is called reward.\nThe machine’s job is to figure out:\n“What sequence of actions gets me the most reward over time?”\nIt doesn’t memorize answers.\nIt learns a strategy.\nA Real-World Analogy: Playing a Video Game\nImagine you’re playing Super Mario.\nThe first time, you fall into holes.\nYou bump into enemies.\nBut slowly, you learn when to jump, where to run, how to win.\nYou’re not memorizing.\nYou’re adjusting based on results.\nThat’s reinforcement learning.\nNow imagine a bot doing the same thing — but thousands of times faster, and\nnever getting bored.\nThat’s how machines are now beating humans in games we thought were\nunbeatable.\nKey Terms (Simple Version)\nLet’s keep this light:\nAgent: The learner (our robot, bot, or AI).\nEnvironment: The world it lives in (the maze, the game, the road).\nAction: What the agent does.\n• \n• \n• "
+    },
+    {
+        "page": 297,
+        "text": "Reward: The score it gets — good or bad — after taking an action.\nPolicy: The strategy it develops over time.\nThe goal?\nMaximize total reward.\nThe AlphaGo Story (2015)\nIn 2015, Google DeepMind built AlphaGo — a reinforcement learning system that\nlearned how to play the ancient game of Go.\nNo one thought a computer could beat a Go champion. The game was too\ncomplex.\nBut AlphaGo didn’t just study human moves — it played millions of games against\nitself, learning from every win and loss.\nAnd in 2016, it crushed the world champion.\nThat’s reinforcement learning at its best.\nWhere Is It Used?\nSelf-driving cars: Learn how to drive safely by trying things in simulation.\nRobotics: Teach a robot to walk, pick things up, or open doors.\nFinance: Learn when to buy or sell stock based on reward signals.\nGame AIs: From chess to Dota, RL bots are everywhere.\n• \n• \n• \n• \n• \n• "
+    },
+    {
+        "page": 298,
+        "text": "Which one to use when?\nAlright, we’ve met all three machine learning styles.\nNow imagine this is a reality show.\nYou’re the host.\nA problem shows up.\nThree contestants - Supervised, Unsupervised, and Reinforcement - raise their\nhands.\nBut only one gets to solve it.\nSo let’s figure out:\nWho learns what? And when?\nRound 1: Recognizing the Animals\nProblem: You have 10,000 images of animals. Each one is labeled as “cat” or “dog”.\nWho’s raising their hand?\nSupervised Learning stands up.\n“Give me the answers, and I’ll learn the pattern.”\nThat’s what it’s built for - labeled data and clear goals.\nRound 2: Recognizing the Crowd\nProblem: You have customer data, but no labels. You don’t know who buys what or\nwhy. You just have behavior logs.\nWho’s up now?"
+    },
+    {
+        "page": 299,
+        "text": "Unsupervised Learning says, “I got this.” “I’ll find patterns in the data without\nneeding labels.”\nIt starts grouping people based on what they do - even if you didn’t ask it to.\nIt’s the curious explorer of the group.\nRound 3: The Game Player\nProblem: You need to train a robot to walk. Or teach a car to drive. Or beat\nsomeone in chess.\nWho steps up?\nReinforcement Learning smirks and says:\n“Let me try. I’ll figure it out after a few thousand mistakes.”\nIt thrives where actions have consequences - and learning comes from experience.\nCheat Sheet\nLearning Type Learns From Example Task\nSupervised Labeled data Email spam filter\nUnsupervised Unlabeled data Customer segmentation\nReinforcement Trial and error Self-driving car, video games\nQuick Quiz - Who Would You Call?\nPredict tomorrow’s weather based on past labeled data?\n→ Supervised\n1. "
+    },
+    {
+        "page": 300,
+        "text": "Discover hidden groups in social media users?\n→ Unsupervised\nTrain a drone to land smoothly on a platform?\n→ Reinforcement\nClassify X-rays as healthy or not?\n→ Supervised\nConclusion\nAll three learning styles are useful.\nNone is better than the others.\nIt depends on the problem.\nThink of them like characters in a team:\nSupervised is the student with notes\nUnsupervised is the detective with no clues\nReinforcement is the gamer who never gives up\nTogether, they form the core of machine learning.\n2. \n3. \n4. \n• \n• \n• "
+    }
+]

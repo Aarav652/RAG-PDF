@@ -1,0 +1,42 @@
+[
+    {
+        "page": 201,
+        "text": "MySQL Tutorial: Getting Current Date\nand Time\nMySQL provides built-in functions to retrieve the current date, time, and \ntimestamp. These are commonly used in data logging, time-based queries, and\ntracking records in data science workflows.\n1. CURRENT_DATE\nReturns the current date in YYYY-MM-DD format.\nExample Output:\n2. CURRENT_TIME\nReturns the current time in HH:MM:SS format.\nExample Output:\nSELECT CURRENT_DATE;\n2025-05-02\nSELECT CURRENT_TIME;\n14:23:45\n"
+    },
+    {
+        "page": 202,
+        "text": "3. CURRENT_TIMESTAMP (or NOW())\nReturns the current date and time.\nExample Output:\nThis is especially useful for storing creation or update times in records.\n4. LOCALTIME and LOCALTIMESTAMP\nThese are synonyms for NOW() and return the current date and time.\nThese functions return the local date and time of the MySQL server, not the client’s\ntime zone.\nImportant Clarification:\nThe “local” in LOCALTIME refers to the time zone configured on the MySQL server,\nnot the user’s system.\nYou can check the current server time zone using:\nSELECT CURRENT_TIMESTAMP;\n--or\nSELECT NOW();\n2025-05-0214:23:45\nSELECT LOCALTIME;\nSELECT LOCALTIMESTAMP;\n"
+    },
+    {
+        "page": 203,
+        "text": "5. Using in Table Inserts\nYou can use NOW() or CURRENT_TIMESTAMP to auto-fill date-time columns.\n6. Date and Time Functions Recap\nFunction Returns Example Output\nCURRENT_DATE Date only 2025-05-02\nCURRENT_TIME Time only 14:23:45\nNOW() Date and time 2025-05-02 14:23:45\nCURRENT_TIMESTAMP Date and time 2025-05-02 14:23:45\nLOCALTIME Date and time 2025-05-02 14:23:45\nBest Practices\nUse CURRENT_TIMESTAMP for record timestamps.\nUse NOW() in queries to filter records by current time.\nAvoid relying on system time for business logic; prefer database time for\nconsistency.\nINSERT INTO logs (event, created_at)\nVALUES ('data_import', NOW());\n• \n• \n• \n"
+    },
+    {
+        "page": 204,
+        "text": "SQL Tutorial: Deep Dive into Constraints\nConstraints in SQL are rules applied to table columns to enforce data integrity,\nconsistency, and validity. They restrict the type of data that can be inserted into a\ntable and help prevent invalid or duplicate entries.\nWhy Use Constraints?\nEnsure data quality and reliability\nPrevent invalid, duplicate, or null data\nMaintain business rules directly in the database layer\n1. NOT NULL Constraint\nEnsures that a column cannot contain NULL values.\nUse Case:\nMake sure critical fields like id, name, or email are always filled.\n• \n• \n• \nCREATE TABLE employees (\nid INT NOT NULL,\n    name VARCHAR(100) NOT NULL\n);\n"
+    },
+    {
+        "page": 205,
+        "text": "2. UNIQUE Constraint\nEnsures that all values in a column are distinct (no duplicates).\nUse Case:\nPrevent duplicate usernames or email addresses.\nNote: A table can have multiple UNIQUE constraints, but only one PRIMARY\nKEY.\n3. DEFAULT Constraint\nSets a default value for a column if none is provided during insert.\nUse Case:\nAuto-fill common values to reduce data entry effort and prevent missing data.\n4. CHECK Constraint\nValidates that values in a column meet a specific condition.\nCREATE TABLE users (\n    username VARCHAR(50) UNIQUE,\n    email VARCHAR(100) UNIQUE\n);\nCREATE TABLE products (\n    name VARCHAR(100),\n    status VARCHAR(20) DEFAULT 'in_stock'\n);\n"
+    },
+    {
+        "page": 206,
+        "text": "Use Case:\nEnforce business rules such as non-negative balances or valid age ranges.\nNote: MySQL versions before 8.0 parsed CHECK but did not enforce it. From\nMySQL 8.0 onwards, CHECK constraints are enforced.\n5. Naming Constraints\nYou can give explicit names to constraints. This makes them easier to reference,\nespecially when altering or dropping them later.\nBenefits of Named Constraints:\nImproves clarity and debugging\nUseful when using ALTER TABLE to drop constraints\nCREATE TABLE accounts (\nid INT,\n    balance DECIMAL(10,2) CHECK (balance >=0)\n);\nCREATE TABLE students (\n    roll_no INT PRIMARY KEY,\n    age INT CONSTRAINT chk_age CHECK (age >=5),\n    email VARCHAR(100) UNIQUE\n);\n• \n• \n"
+    },
+    {
+        "page": 207,
+        "text": "6. Constraint Recap Table\nConstraintPurpose Enforced By\nMySQL\nCustom Name\nSupport\nNOT NULL Disallow null values Yes Yes\nUNIQUE Disallow duplicate valuesYes Yes\nDEFAULT Set default value if none\ngiven Yes No\nCHECK Enforce value conditionsYes (MySQL\n8.0+) Yes\nBest Practices\nUse constraints to enforce critical rules in the database layer.\nAlways name important constraints for easier maintenance.\nPrefer constraints over application-side validation for core rules.\nTest \nCHECK constraints carefully to ensure compatibility and enforcement in\nyour MySQL version.\n• \n• \n• \n• \n"
+    },
+    {
+        "page": 208,
+        "text": "MySQL Foreign Key Tutorial\nThis guide demonstrates how to create a database, define tables, and use foreign\nkeys to establish relationships between them.\n1. Create a Database\n2. Create Tables\nWe’ll create two tables:\nstudents\nclasses\nEach student will belong to a class, creating a one-to-many relationship (one class\nhas many students).\nCreate classes Table\nCREATE DATABASE school;\nUSE school;\n• \n• \nCREATE TABLE classes (\n    class_id INT AUTO_INCREMENT PRIMARY KEY,\n    class_name VARCHAR(50) NOT NULL\n);\n"
+    },
+    {
+        "page": 209,
+        "text": "Create students Table\n3. Insert Sample Data\nInsert into classes\nInsert into students\n4. Explanation of Foreign Key Behavior\nIn the students table:\nclass_id is a foreign key.\nIt references class_id in the classes table.\nCREATE TABLE students (\n    student_id INT AUTO_INCREMENT PRIMARY KEY,\n    student_name VARCHAR(100) NOT NULL,\n    class_id INT,\n    FOREIGN KEY (class_id) REFERENCES classes(class_id)\n        ON UPDATE CASCADE\n        ON DELETE SET NULL\n);\nINSERT INTO classes (class_name) VALUES ('Mathematics'),('Science'),('History');\nINSERT INTO students (student_name, class_id) VALUES \n('Alice',1),\n('Bob',2),\n('Charlie',1);\n• \n• \n"
+    },
+    {
+        "page": 210,
+        "text": "ON DELETE SET NULL: If a class is deleted, the related students will have \nclass_id set to NULL.\nON UPDATE CASCADE: If a class ID changes, it will update automatically in the \nstudents table.\n5. View the Relationships\nTo check the foreign key constraints:\nTo see all foreign keys in the current database:\nUnderstanding ON UPDATE CASCADE and ON DELETE \nSET NULL\nWhen you define a foreign key in MySQL, you can specify what should happen to\nthe child table when the parent table is updated or deleted. These are called \nreferential actions.\n• \n• \nSHOW CREATE TABLE students;\nSELECT \n    table_name,\n    column_name,\n    constraint_name,\n    referenced_table_name,\n    referenced_column_name\nFROM \n    information_schema\n.key_column_usage\nWHERE \n    referenced_table_name IS NOT NULL\n    AND table_schema \n='school';\n"
+    }
+]

@@ -1,0 +1,42 @@
+[
+    {
+        "page": 171,
+        "text": "1747037056197-webscraping.md 2025-05-16\n12 / 12\nCombine BeautifulSoup with requests for full scraping workflows."
+    },
+    {
+        "page": 172,
+        "text": "Introduction to Databases\nWhat is a Database?\nA Database is an organized collection of structured information or data, typically\nstored electronically in a computer system. Its a way to store data in a format that\nis easily accessible\nExample: Think of a library where books are organized by topic, author, and\ntitle – that’s essentially what a database does with data.\nWhy Do We Need Databases?\nTo store, manage, and retrieve large amounts of data efficiently.\nTo prevent data duplication and maintain data integrity.\nTo allow multiple users to access and manipulate data simultaneously.\nWhat is SQL?\nSQL (Structured Query Language) is the standard programming language used to\ncommunicate with and manipulate databases.\nCommon operations using SQL:\nINSERT – Add new records (CREATE)\nSELECT – Retrieve data (READ)\nUPDATE – Modify existing data (UPDATE)\nDELETE – Remove records (DELETE)\n• \n• \n• \n• \n• \n• \n• \n"
+    },
+    {
+        "page": 173,
+        "text": "These operations are usually referred to as CRUD Operations. CRUD stands for\nCreate, Read, Update, and Delete — the four basic operations used to manage data\nin a database.\nComparison with Excel\nDatabases and Excel may seem similar at first, but they work differently under the\nhood.\nIn Excel, a sheet is like a table in a database.\nEach row in the sheet is similar to a record (or entry) in a database table.\nEach column in Excel corresponds to a field (or attribute) in a table.\nExcel stores all data in one file, whereas a database can contain multiple\nrelated tables.\nIn databases, you can define strict data types and rules, which Excel doesn’t\nenforce.\nUnlike Excel, databases allow complex querying, relationships between tables,\nand secure multi-user access.\nThink of a database as a more powerful, structured, and scalable version of\nExcel for data management.\nRelational vs Non-relational Databases\nRelational databases store data in structured tables with predefined schemas and\nrelationships between tables (e.g., MySQL, PostgreSQL). Non-relational databases\n(NoSQL) use flexible formats like documents, key-value pairs, or graphs, and don’t\nrequire a fixed schema (e.g., MongoDB, Firebase). Relational is ideal for structured\ndata and complex queries, while non-relational is better for scalability and\nunstructured data.\nFeature Relational (SQL) Non-relational (NoSQL)\nStructure Tables (rows & cols)Documents, Key-Value\nLanguage SQL Varies (Mongo Query, etc.)\n• \n• \n• \n• \n• \n• \n"
+    },
+    {
+        "page": 174,
+        "text": "Feature Relational (SQL) Non-relational (NoSQL)\nSchema Fixed schema Flexible schema\nExamples MySQL, PostgreSQLMongoDB, Firebase\nWhat is DBMS?\nA Database Management System (DBMS) is software that interacts with users,\napplications, and the database itself to capture and analyze data. It allows users to\ncreate, read, update, and delete data in a structured way.\nExamples: MySQL, PostgreSQL, Oracle Database, SQLite.\nFunctions: Data storage, retrieval, security, backup, and recovery.\nWhat is MySQL?\nMySQL is an open-source relational database management system (RDBMS) that\nuses SQL.\nWidely used in web development\nHigh performance and reliability\nPowers platforms like WordPress, Facebook (early days), and YouTube\nReal-World Use Cases\nE-commerce websites to store customer orders and product listings\nBanking systems to handle transactions securely\nSocial networks to manage user data, messages, and posts\n• \n• \n• \n• \n• \n• \n• \n• \n"
+    },
+    {
+        "page": 175,
+        "text": "Summary\nDatabases are essential for structured data storage and retrieval.\nSQL is the language used to interact with relational databases.\nMySQL is a popular and powerful SQL-based database system.\nUnderstanding databases is a must-have skill for any developer or data\nanalyst.\n• \n• \n• \n• \n"
+    },
+    {
+        "page": 176,
+        "text": "Creating a Database in MySQL\nTo start working with MySQL, the first step is to create a database.\nSyntax\nExample\nThis command creates a new database named student_db.\nTips\nDatabase names should be unique.\nAvoid using spaces or special characters.\nUse lowercase and underscores (_) for better readability (e.g., \nemployee_records).\nViewing All Databases\nTo see all available databases:\nCREATE DATABASE database_name;\nCREATE DATABASE student_db;\n• \n• \n• \nSHOW DATABASES;\n"
+    },
+    {
+        "page": 177,
+        "text": "Switching to a Database\nBefore working with tables, you must select the database:\nDropping a Database\nTo delete an existing database (this action is irreversible):\nExample\nBe very careful! This will permanently delete all data and tables in the\ndatabase.\nUSE student_db;\nDROP DATABASE database_name;\nDROP DATABASE student_db;\n"
+    },
+    {
+        "page": 178,
+        "text": "Creating a Table in MySQL\nOnce you have selected a database, you can create tables to organize and store\ndata.\nSyntax\nExample\nExplanation\nid INT AUTO_INCREMENT PRIMARY KEY – A unique identifier for each student\nthat auto-increments.\nname VARCHAR(100) NOT NULL – Name must be provided.\nage INT – Stores numeric values for age.\nemail VARCHAR(100) UNIQUE – Each email must be different.\nadmission_date DATE – Stores the date of admission.\nCREATE TABLE table_name (\n  column1 datatype constraints,\n  column2 datatype constraints,\n...\n);\nCREATE TABLE students (\nid INT AUTO_INCREMENT PRIMARY KEY,\n  name VARCHAR(100) NOT NULL DEFAULT 'No Name',\n  age INT,\n  email VARCHAR(100) UNIQUE,\n  admission_date DATE\n);\n• \n• \n• \n• \n• \n"
+    },
+    {
+        "page": 179,
+        "text": "Commonly Used Data Types\nINT – Whole numbers (e.g., age, quantity)\nVARCHAR(n) – Variable-length string (e.g., names, emails)\nTEXT – Long text strings (e.g., descriptions)\nDATE – Stores date values (YYYY-MM-DD)\nDATETIME – Stores date and time values\nBOOLEAN – Stores TRUE or FALSE\nCommon Constraints\nPRIMARY KEY – Uniquely identifies each record\nNOT NULL – Ensures the column cannot be left empty\nUNIQUE – Ensures all values in a column are different\nAUTO_INCREMENT – Automatically increases numeric values\nDEFAULT – Sets a default value for the column\nFOREIGN KEY – Enforces relationships between tables\nView All Tables\nView Table Structure\nViewing Table Data\nTables are the backbone of any relational database. A well-structured table leads to\nefficient data management and fewer issues later on.\n• \n• \n• \n• \n• \n• \n• \n• \n• \n• \n• \n• \nSHOW TABLES;\nDESCRIBE students;\nSELECT * FROM students;\n"
+    },
+    {
+        "page": 180,
+        "text": "Modifying a Table in MySQL\nAs your application grows or requirements change, you may need to make\nchanges to existing tables. MySQL provides several ALTER and related statements\nfor such modifications.\nRenaming a Table\nUse the RENAME TABLE command to change the name of an existing table.\nDropping a Table\nTo permanently delete a table and all of its data:\nRenaming a Column\nTo rename a column in an existing table:\nDropping a Column\nTo remove a column from a table:\nRENAME TABLE old_table_name TO new_table_name;\nDROP TABLE table_name;\nALTER TABLE table_name RENAME COLUMN old_column_name TO new_column_name;\nALTER TABLE table_name DROP COLUMN column_name;\n"
+    }
+]

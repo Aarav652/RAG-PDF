@@ -1,0 +1,42 @@
+[
+    {
+        "page": 181,
+        "text": "Adding a Column\nTo add a new column to an existing table:\nExample:\nModifying a Column\nTo change the data type or constraints of an existing column:\nExample:\nChanging the Order of Columns\nTo change the order of columns in a table, you can use the MODIFY command with\nthe AFTER keyword:\nAlways review changes on production databases carefully. Use tools like DESCRIBE \ntable_name to verify structure before and after modifications.\nALTER TABLE table_name ADD COLUMN column_name datatype constraints;\nALTER TABLE students ADD COLUMN gender VARCHAR(10);\nALTER TABLE table_name MODIFY COLUMN column_name new_datatype new_constraints;\nALTER TABLE students MODIFY COLUMN name VARCHAR(150) NOT NULL;\nALTER TABLE table_name MODIFY COLUMN column_name datatype AFTER \nanother_column_name;\n"
+    },
+    {
+        "page": 182,
+        "text": "How to Insert Rows into a Table in\nMySQL\nInserting data into a MySQL table can be done in two ways: inserting one row at a\ntime or inserting multiple rows at once. Below are the steps to create a new\ndatabase, create a table, and insert data into it.\n1. Create a New Database\n2. Select the Database\n3. Create the \nstudent Table\nCREATE DATABASE schooldb;\nUSE schooldb;\nCREATE TABLE student (\nid INT PRIMARY KEY,\n    name VARCHAR(100),\n    age INT,\n    grade VARCHAR(10),\n    date_of_birth DATE\n);\n"
+    },
+    {
+        "page": 183,
+        "text": "4. Insert Data into the Table\nInsert One Row at a Time\nInsert All Rows at Once\nINSERT INTO student (id, name, age, grade, date_of_birth) VALUES (1,'Ayesha Khan',\n16,'10th','2007-05-15');\nINSERT INTO student (id, name, age, grade, date_of_birth) VALUES (2,'Ravi Sharma',\n17,'11th','2006-03-22');\nINSERT INTO student (id, name, age, grade, date_of_birth) VALUES (3,'Meena Joshi',\n15,'9th', NULL);\nINSERT INTO student (id, name, age, grade, date_of_birth) VALUES (4,'Arjun Verma',\n18,'12th', NULL);\nINSERT INTO student (id, name, age, grade, date_of_birth) VALUES (5,'Sara Ali',\n16,'10th', NULL);\nINSERT INTO student (id, name, age, grade, date_of_birth) VALUES (6,'Karan Mehta',\n17,'11th', NULL);\nINSERT INTO student (id, name, age, grade, date_of_birth) VALUES (7,'Tanya Roy',1\n5,'9th', NULL);\nINSERT INTO student (id, name, age, grade, date_of_birth) VALUES (8,'Vikram \nSingh',18,'12th', NULL);\nINSERT INTO student (id, name, age, grade, date_of_birth) VALUES (9,'Anjali \nDesai',16,'10th', NULL);\nINSERT INTO student (id, name, age, grade, date_of_birth) VALUES (10,'Farhan \nZaidi',17,'11th', NULL);\nINSERT INTO student (id, name, age, grade) VALUES\n(15,'Ayesha Khan',16,'10th'),\n(25,'Ravi Sharma',17,'11th'),\n(35,'Meena Joshi',15,'9th'),\n(45,'Arjun Verma',18,'12th'),\n(55,'Sara Ali',16,'10th'),\n(65,'Karan Mehta',17,'11th'),\n(75,'Tanya Roy',15,'9th'),\n(85,'Vikram Singh',18,'12th'),\n"
+    },
+    {
+        "page": 184,
+        "text": "5. Verify the Inserted Records\nTo check all the data in the table:\nThis will display all the records in the student table.\n(95,'Anjali Desai',16,'10th'),\n(105,'Farhan Zaidi',17,'11th');\nSELECT * FROM student;\n"
+    },
+    {
+        "page": 185,
+        "text": "How to Select Data in MySQL\nLets now understand how to query data from a table in MySQL using the SELECT\nstatement, filter results using the WHERE clause, and apply different comparison\noperators including how to work with NULL values.\n1. Basic SELECT Statement\nTo retrieve all data from the student table:\nTo retrieve specific columns (e.g., only name and grade):\n2. Using the WHERE Clause\nThe WHERE clause is used to filter rows based on a condition.\nExample: Students in 10th grade\nSELECT * FROM student;\nSELECT name, grade FROM student;\nSELECT * FROM student WHERE grade ='10th';\n"
+    },
+    {
+        "page": 186,
+        "text": "Example: Students older than 16\n3. Comparison Operators in MySQL\nOperator Description Example\n= Equals WHERE age = 16\n!= Not equal to WHERE grade != '12th'\n<> Not equal to (alternative)WHERE grade <> '12th'\n> Greater than WHERE age > 16\n< Less than WHERE age < 17\n>= Greater than or equal toWHERE age >= 16\n<= Less than or equal to WHERE age <= 18\nBETWEEN Within a range (inclusive)WHERE age BETWEEN 15 AND 17\nIN Matches any in a list WHERE grade IN ('10th', '12th')\nNOT IN Excludes list items WHERE grade NOT IN ('9th', \n'11th')\nLIKE Pattern matching WHERE name LIKE 'A%' (names\nstarting with A)\nNOT \nLIKE Pattern not matching WHERE name NOT LIKE '%a' (names\nnot ending in a)\nSELECT * FROM student WHERE age >16;\n"
+    },
+    {
+        "page": 187,
+        "text": "4. Handling NULL Values\nWhat is NULL?\nNULL represents missing or unknown values. It is not equal to 0, empty string, or\nany other value.\nCommon Mistake (Incorrect):\nCorrect Ways to Handle NULL\nCondition Correct Syntax\nIs NULL WHERE grade IS NULL\nIs NOT NULL WHERE grade IS NOT NULL\nExample: Select students with no grade assigned\nExample: Select students who have a grade\n5. Combining Conditions\nYou can use AND, OR, and parentheses to combine conditions.\n-- This will not work as expected\nSELECT * FROM student WHERE grade = NULL;\nSELECT * FROM student WHERE grade IS NULL;\nSELECT * FROM student WHERE grade IS NOT NULL;\n"
+    },
+    {
+        "page": 188,
+        "text": "Example: Students in 10th grade and older than 16\nExample: Students in 9th or 12th grade\nExample: Complex conditions\n6. Sorting Results with \nORDER BY\nSort by age in ascending order:\nSort by name in descending order:\n7. Limiting Results with LIMIT\nGet only 5 rows:\nSELECT * FROM student WHERE grade ='10th' AND age >16;\nSELECT * FROM student WHERE grade ='9th' OR grade ='12th';\nSELECT * FROM student \nWHERE (grade ='10th' OR grade ='11th') AND age >=16;\nSELECT * FROM student ORDER BY age ASC;\nSELECT * FROM student ORDER BY name DESC;\nSELECT * FROM student LIMIT 5;\n"
+    },
+    {
+        "page": 189,
+        "text": "Get 5 rows starting from the 3rd (offset 2):\nYou’re right! The _ wildcard is very handy for matching dates, especially when\nyou’re looking for values at a specific position (like a specific day or month). Let’s\nexpand the section accordingly:\n8. Using Wildcards with LIKE\nWildcards are used with the LIKE operator to search for patterns. They’re helpful\nwhen you’re not exactly sure about the full value, or you want to match based on\nstructure or partial content.\nThere are two wildcards in MySQL:\n% – Matches zero or more characters\n_ – Matches exactly one character\nExample: Names starting with 'A'\nThis finds any name that starts with ‘A’, like Aakash, Ananya, Aryan.\nMatching Dates with _ Wildcard\nThe _ wildcard is useful for matching specific patterns in date strings, especially\nin YYYY-MM-DD format.\nLet’s say you want to find records from the 5th day of any month:\nSELECT * FROM student LIMIT 2,5;\n• \n• \nSELECT * FROM students\nWHERE name LIKE 'A%';\n"
+    },
+    {
+        "page": 190,
+        "text": "Explanation:\n____ matches any year (4 characters)\n__ matches any month (2 characters)\n05 is the 5th day\nYou’re basically telling MySQL:\n“Give me all rows where the date ends with -05 — which means the 5th of\nany month, any year.”\nMore Date Pattern Examples\nPattern to be\nMatched Matches\n'2025-05-%' Any day in May 2025\n'2024-12-__' All 2-digit days in December 2024\n'____-01-01' 1st January of any year\n'202_-__-__' Any date in the 2020s decade\n'____-__-3_' All dates from day 30 to 39 (not valid, but works\nsyntactically)\nQuick Recap: \nLIKE Wildcard Matching\nPattern Meaning\n'A%' Starts with A\n'%sh' Ends with sh\nSELECT * FROM attendance\nWHERE date LIKE '____-__-05';\n• \n• \n• \n"
+    }
+]

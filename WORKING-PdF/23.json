@@ -1,0 +1,42 @@
+[
+    {
+        "page": 221,
+        "text": "Function Description Example Usage\nCHAR_LENGTH()Number of characters in a\nstring\nCHAR_LENGTH('हिंदी') → \n5\nLOWER() Convert string to\nlowercase\nLOWER('MySQL') → \nmysql\nUPPER() Convert string to\nuppercase\nUPPER('hello') → \nHELLO\nREPLACE() Replace part of a string REPLACE('abc', 'b', 'x')\n→ axc\nTRIM() Remove leading/trailing\nspaces\nTRIM('  hello  ') → \nhello\nNOW() Current date and time NOW()\nCURDATE() Current date only CURDATE()\nCURTIME() Current time only CURTIME()\nDATE() Extract date from datetimeDATE(NOW())\nMONTHNAME() Get month name from\ndate\nMONTHNAME('2025-05-03')\n→ May\nYEAR() Extract year from date YEAR(NOW())\nDAY() Extract day of month DAY('2025-05-03') → 3\nDATEDIFF() Days between two datesDATEDIFF('2025-06-01', \n'2025-05-01')\nROUND() Round to decimal placesROUND(5.678, 2) → \n5.68\nFLOOR() Round down to nearest\nwhole number\nFLOOR(5.9) → 5\nCEIL() Round up to nearest\nwhole number\nCEIL(5.1) → 6\n"
+    },
+    {
+        "page": 222,
+        "text": "Function Description Example Usage\nABS() Absolute value ABS(-10) → 10\nMOD() Get remainder MOD(10, 3) → 1\nRAND() Random decimal between\n0 and 1 RAND()\nIFNULL() Replace NULL with a\ndefault value\nIFNULL(NULL, 'N/A') → \nN/A\nCOALESCE() Return first non-NULL\nvalue in a list\nCOALESCE(NULL, '', \n'Hello') → ''\nCOUNT() Count rows COUNT(*)\nAVG() Average of a numeric\ncolumn\nAVG(score)\nSUM() Total sum of values SUM(score)\nMIN() Smallest value MIN(score)\nMAX() Largest value MAX(score)\n"
+    },
+    {
+        "page": 223,
+        "text": "MySQL Views\nA View in MySQL is like a virtual table. It doesn’t store data by itself but instead \nshows data from one or more tables through a saved SQL query.\nYou can use a view just like a regular table: SELECT from it, filter it, join it, etc.\nWhy Use Views?\nTo simplify complex queries by giving them a name.\nTo hide sensitive columns from users.\nTo show only specific rows/columns from a table.\nTo reuse common query logic across your app or reports.\nCreating a View\nLet’s say you have an employees table with lots of details, but you only want to\nshow public employee info (name, department, and salary).\nYou’re telling MySQL:\n“Create a view called public_employees that shows only name, department,\nand salary from the employees table.”\n• \n• \n• \n• \nCREATE VIEW public_employees AS\nSELECT name, department, salary\nFROM employees;\n"
+    },
+    {
+        "page": 224,
+        "text": "Using a View\nNow you can query it like a normal table:\nOr even apply filters:\nUpdating a View\nYou can replace a view like this:\nDropping (Deleting) a View\nThis removes the view from the database.\nNotes\nViews don’t store data. If the underlying table changes, the view reflects that\nautomatically.\nSELECT * FROM public_employees;\nSELECT * FROM public_employees\nWHERE department ='IT';\nCREATE OR REPLACE VIEW public_employees AS\nSELECT name, department\nFROM employees;\nDROP VIEW public_employees;\n• \n"
+    },
+    {
+        "page": 225,
+        "text": "Not all views are updatable. Simple views usually are (like those selecting\nfrom one table without grouping or joins), but complex ones may not allow \nINSERT, UPDATE, or DELETE.\nViews can make your queries cleaner and easier to maintain.\nExample Use Case\nYou have this query used 5 times across your app:\nInstead of repeating it, just create a view:\nNow just do:\n• \n• \nSELECT customer_id, name, total_orders, status\nFROM customers\nWHERE status ='active' AND total_orders >5;\nCREATE VIEW top_customers AS\nSELECT customer_id, name, total_orders, status\nFROM customers\nWHERE status \n='active' AND total_orders >5;\nSELECT * FROM top_customers;\n"
+    },
+    {
+        "page": 226,
+        "text": "MySQL Indexes\nAn index in MySQL is a data structure that makes data retrieval faster—especially\nwhen you’re using WHERE, JOIN, ORDER BY, or searching large tables.\nThink of an index like the index in a book: instead of reading every page, MySQL\nuses the index to jump straight to the relevant row(s).\nWhy Use Indexes?\nSpeed up queries that search, filter, or sort data.\nImprove performance for frequent lookups or joins.\nEnhance scalability of your database over time.\nHow to Create an Index\n1. Single Column Index\nYou’re telling MySQL:\n“Create a quick lookup structure for the email column in the users table.”\n2. Multi-column (Composite) Index\nThis is useful when your query filters on both \nname and city in that specific\norder.\n• \n• \n• \nCREATE INDEX idx_email ON users(email);\nCREATE INDEX idx_name_city ON users(name, city);\n"
+    },
+    {
+        "page": 227,
+        "text": "How to Delete (Drop) an Index\nYou’re saying:\n“Remove the index named idx_email from the users table.”\nWhen to Use Indexes\nUse indexes when:\nA column is often used in WHERE, JOIN, or ORDER BY clauses.\nYou’re searching by unique fields like email, username, or ID.\nYou’re filtering large tables for specific values regularly.\nYou want to improve performance of lookups and joins.\nWhen Not to Use Indexes\nAvoid adding indexes when:\nThe table is small (MySQL can scan it quickly anyway).\nThe column is rarely used in searches or filtering.\nYou’re indexing a column with very few unique values (like a \ngender field\nwith just 'M' and 'F').\nYou’re inserting or updating very frequently—indexes can slow down writes\nbecause they also need to be updated.\nViewing Existing Indexes\nTo list all indexes on a table:\nDROP INDEX idx_email ON users;\n• \n• \n• \n• \n• \n• \n• \n• \nSHOW INDEX FROM users;\n"
+    },
+    {
+        "page": 228,
+        "text": "Summary\nAction Syntax Example\nCreate index CREATE INDEX idx_name ON table(column);\nDelete index DROP INDEX idx_name ON table;\nList indexes SHOW INDEX FROM table;\nIndexes are essential for performance, but overusing them or indexing the wrong\ncolumns can actually hurt performance. Use them wisely based on how your data is\nqueried.\n"
+    },
+    {
+        "page": 229,
+        "text": "Subqueries in MySQL\nA subquery is a query nested inside another SQL query.\nIt helps you perform complex filtering, calculations, or temporary data shaping by\nbreaking down the logic into smaller steps.\nYou can use subqueries in SELECT, FROM, or WHERE clauses.\nWhat is a Subquery?\nA subquery is enclosed in parentheses and returns data to be used by the outer\nquery.\nIt can return: - A single value (scalar) - A row - A full table\nSubquery in the \nWHERE Clause\nExample: Employees who earn more than average\nWe are telling MySQL: “First calculate the average salary, then return employees\nwith salaries greater than that.”\nSELECT name, salary\nFROM employees\nWHERE salary >(\n    SELECT AVG(salary)\n    FROM employees\n);\n"
+    },
+    {
+        "page": 230,
+        "text": "Subquery in the FROM Clause\nExample: Department-wise average salary above 50,000\nWe are telling MySQL: “Create a temporary table of average salaries by\ndepartment, then filter departments where the average is above 50,000.”\nSubquery in the SELECT Clause\nExample: Count of projects per employee\nThis gives each employee along with the number of projects they are assigned to.\nCorrelated Subqueries\nA correlated subquery depends on the outer query. It runs once for each row in\nthe outer query.\nSELECT department, avg_salary\nFROM (\n    SELECT department, AVG(salary) AS avg_salary\n    FROM employees\n    GROUP BY department\n) AS dept_avg\nWHERE avg_salary >50000;\nSELECT name,\n(SELECT COUNT(*) FROM projects WHERE projects.employee_id = employees.id) AS \nproject_count\nFROM employees;\n"
+    }
+]

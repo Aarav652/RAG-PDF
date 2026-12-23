@@ -1,0 +1,42 @@
+[
+    {
+        "page": 401,
+        "text": "Example Use Cases\nEnterprise chatbots: Pull answers from internal documents and manuals.\nCustomer support: Query knowledge bases in real-time.\nAcademic research tools: Generate summaries grounded in actual papers.\nHealthcare assistants: Retrieve clinical guidelines or patient history for\npersonalized advice.\n• \n• \n• \n• "
+    },
+    {
+        "page": 402,
+        "text": "Introduction to Version Control & Git\nWhat is Version Control?\nDefinition: Version control is a system that records changes to files over time so\nyou can recall specific versions later. It’s like a time machine for your code.\nWhy use it?\nTracks changes over time.\nRestores older versions when something breaks.\nAllows multiple people to work on the same project.\nHelps experiment safely.\nThe problem without version control:\nThis is messy, error-prone, and hard to manage.\nCentralized vs Distributed Version Control\nCentralized (CVCS) – e.g., SVN\nOne central server stores the code.\nIf the server goes down, no one can commit changes.\n• \n• \n• \n• \nindex.html\nindex_final.html\nindex_final_final.html\nindex_final_v2_really_final.html\n• \n• \n• \nCodeWithHarry\n"
+    },
+    {
+        "page": 403,
+        "text": "Distributed (DVCS) – e.g., Git\nEvery developer has a complete copy of the repository.\nYou can commit changes offline.\nMore robust against server failures.\nWhat is Git?\nGit is a distributed version control system created by Linus Torvalds (the\ncreator of Linux) in 2005.\nGit tracks changes in your files, especially source code.\nWorks locally first and then syncs with remote repositories.\nGit vs GitHub\nGit → The tool that manages your code history (installed on your computer).\nGitHub → A hosting service for Git repositories (like Google Drive for your Git\nprojects). Also alternatives: GitLab, Bitbucket.\nInstalling Git\nWindows\nGo to https://git-scm.com/.\nDownload the installer.\nFollow the prompts (use default settings if unsure).\nmacOS\n• \n• \n• \n• \n• \n• \n• \n• \n• \n1. \n2. \n3. \nbrew install git\nCodeWithHarry\n"
+    },
+    {
+        "page": 404,
+        "text": "Linux (Debian/Ubuntu)\nConfiguring Git\nRun these commands in your terminal after installing Git:\nTo check your config:\nGit Workflow Basics\nGit has three key areas:\nWorking Directory – Where you edit files.\nStaging Area – Where you prepare files for committing.\nRepository – Where committed changes are stored permanently.\nBasic flow:\nsudo apt update\nsudo apt install git\ngit config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\ngit config --global core.editor \"code --wait\"# optional, sets VS Code as editor\ngit config --list\n1. \n2. \n3. \nEdit files → git add → git commit\nCodeWithHarry\n"
+    },
+    {
+        "page": 405,
+        "text": "First Git Commands\nLet’s try:\nOutput:\nYou’ve just created your first local Git repository.\nMini Exercise\nInstall Git on your system.\nConfigure your name and email.\nCreate a folder named my-first-repo.\nInitialize it with git init.\nRun git status and see what it says.\nmkdir my-first-git-project\ncd my-first-git-project\ngit init\nInitialized empty Git repository in...\n1. \n2. \n3. \n4. \n5. \nCodeWithHarry\n"
+    },
+    {
+        "page": 406,
+        "text": "First Steps with Git\nCreating a Repository\nThere are two ways to start working with Git:\n1. Starting from scratch\nYou’ll see:\nThis .git folder is the brain of your repository — it stores the entire history of\nyour project.\n2. Cloning an existing repository\nThis downloads the entire project with history from a remote server like GitHub.\nAdding Files\nLet’s create a file:\nmkdir my-first-repo\ncd my-first-repo\ngit init\nInitialized empty Git repository in/path/to/my-first-repo/.git/\ngit clone https://github.com/user/repo.git\nCodeWithHarry\n"
+    },
+    {
+        "page": 407,
+        "text": "Check what Git sees:\nYou’ll see:\nUntracked means Git sees the file but hasn’t started tracking it.\nStaging Changes\nTo start tracking the file:\nTo stage everything at once:\nAt this point, the file is staged — ready to be saved into history.\nCommitting Changes\nA commit is like taking a snapshot of your project:\necho \"Hello Git!\"> hello.txt\ngit status\nUntracked files:\n  hello.txt\ngit add hello.txt\ngit add .\ngit commit -m \"Add hello.txt with a greeting\"\nCodeWithHarry\n"
+    },
+    {
+        "page": 408,
+        "text": "Commit messages should describe why the change was made, not just what\nchanged.\nViewing History\nTo see the commit history:\nFor a shorter, cleaner view:\nExample:\nUnderstanding the Git Workflow\nFiles in Git move through three main states:\nUntracked – not being tracked yet.\nStaged – ready to be committed.\nCommitted – saved permanently in the Git history.\nBasic flow:\ngit log\ngit log --oneline\na1b2c3d Add hello.txt with a greeting\n1. \n2. \n3. \nWorking Directory → git add → Staging Area → git commit → Repository\nCodeWithHarry\n"
+    },
+    {
+        "page": 409,
+        "text": "Making Further Changes\nEdit the file:\nCheck the status:\nYou’ll see it’s “modified.” Stage and commit:\nQuick Command Recap\nPractice Challenge\nCreate a folder git-practice.\nInitialize it as a Git repo.\nAdd a file notes.txt with some text.\nStage and commit it with a clear message.\necho \"This is my first change\">> hello.txt\ngit status\ngit add hello.txt\ngit commit -m \"Update hello.txt with a new line\"\ngit init                # start a new repository\ngit clone <url> # copy a repository\ngit status              # check file states\ngit add <file> # stage changes\ngit commit -m \"msg\" # save staged changes\ngit log --oneline       # view history in short form\n1. \n2. \n3. \n4. \nCodeWithHarry\n"
+    },
+    {
+        "page": 410,
+        "text": "Modify notes.txt and commit the change.\nRun git log --oneline to see your commits.\n5. \n6. \nCodeWithHarry\n"
+    }
+]

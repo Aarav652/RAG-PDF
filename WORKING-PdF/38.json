@@ -1,0 +1,42 @@
+[
+    {
+        "page": 371,
+        "text": "Summary\nYou don’t need to master CSS as a data scientist. Knowing how to:\nSet padding and margins\nStyle buttons and inputs\nControl font and color\nis often enough to make your tools more usable. We will now move on to\nconnecting everything using Python and Flask.\n• \n• \n• "
+    },
+    {
+        "page": 372,
+        "text": "Introduction to Flask Framework**\nWhy Flask?\nLightweight Python web framework\nIdeal for serving models and exposing APIs\nInstallation\nDemo App\nRunning the Server\nThen go to http://127.0.0.1:5000 in your browser.\n• \n• \npip install flask\nfrom flask import Flask\napp = Flask(__name__)\n@app.route('/')\ndefhome():\nreturn'Hello, Data Scientist!'\nif __name__ =='__main__':\n    app.run(debug=True)\npython app.py"
+    },
+    {
+        "page": 373,
+        "text": "Query Parameters in Flask\nWhat Are Query Parameters?\nQuery parameters are key-value pairs passed in the URL after a ?. For example:\nIn this case: - x has the value 10 - y has the value 20\nThey are often used to: - Pass values to your route - Trigger filtering or model\npredictions without using a form\nAccessing Query Parameters in Flask\nUse request.args to access query parameters:\nExample\nVisiting this URL:\n/predict?x=10\\&y=20\nfrom flask import Flask, request\napp = Flask(__name__)\n@app.route('/predict')\ndefpredict():\n    x = request.args.get('x')\n    y = request.args.get('y')\nreturnf\"x = {x}, y = {y}\""
+    },
+    {
+        "page": 374,
+        "text": "Will return:\nHandling Missing Values\nYou can provide a default value:\nOr use an if statement to check if the parameter exists:\nUse Case Example\nYou might want to use query parameters to trigger a model prediction:\nSummary\nQuery parameters are passed using ?key=value in the URL\nhttp://localhost:5000/predict?x=12&y=7\nx =12, y =7\nx = request.args.get('x', default=0)\nif'x'in request.args:\n    x = request.args['x']\n@app.route('/predict')\ndefpredict():\n    feature = request.args.get('value')\nifnot feature:\nreturn\"No value provided\"\n# prediction = model.predict([feature])  # pseudocode\nreturnf\"Prediction result for input {feature}\"\n• "
+    },
+    {
+        "page": 375,
+        "text": "Use request.args.get('key') to retrieve them\nUseful for triggering actions or passing values without forms\n• \n• "
+    },
+    {
+        "page": 376,
+        "text": "Serving Static Files in Flask\nWhat Are Static Files?\nStatic files are files that don’t change during execution. These typically include:\nCSS files\nJavaScript files\nImages and other media\nFlask serves static files by default from a folder named static, and they are\naccessible via the /static/ URL path.\nDefault Project Structure\nReferencing Static Files in HTML\nIn your HTML templates (inside the templates/ folder), use Flask’s url_for()\nfunction to correctly link to static assets:\nThis will generate /static/style.css by default.\n• \n• \n• \nmy_app/\n├── app.py\n├── static/\n│   └── style.css\n├── templates/\n│   └── index.html\n<link rel=\"stylesheet\" href=\"{{ url_for('static', filename='style.css') }}\">"
+    },
+    {
+        "page": 377,
+        "text": "Changing the Static Folder and URL Path\nIf you want Flask to serve static files from a different folder or under a different\nURL, use these options when creating your Flask app:\nIn this setup:\nFlask will look for files in the assets/ folder\nUsers will access files via /files/... in the browser\nExample:\nGenerates:\nSummary\nstatic_folder: changes the folder Flask looks into for static files (default is \nstatic/)\nstatic_url_path: changes the URL path used to serve those static files\n(default is /static)\nUse url_for('static', filename='...') to refer to static files regardless of\nthe folder or path\nfrom flask import Flask\napp = Flask(\n    __name__,\n    static_folder='assets', # Physical folder on disk\n    static_url_path='/files' # URL path to access those files\n)\n• \n• \n<link rel=\"stylesheet\" href=\"{{ url_for('static', filename='style.css') }}\">\n/files/style.css\n• \n• \n• "
+    },
+    {
+        "page": 378,
+        "text": "Handling Forms in Flask\nWhy Use Forms?\nForms allow users to input values that can be processed by your Flask app. This is\nuseful for: - Passing feature values to a machine learning model - Uploading data -\nTriggering analysis\nCreating a Simple HTML Form\nHere is a basic HTML form that accepts a single input:\naction=\"/predict\": the form will send data to the /predict route\nmethod=\"post\": the form uses POST request to send data\nHandling Form Data in Flask\nIn your app.py, set up a route to receive and process the form data:\n<form action=\"/predict\" method=\"post\">\n<inputtype=\"text\" name=\"feature1\" placeholder=\"Enter a value\">\n<button type=\"submit\">Submit</button>\n</form>\n• \n• \nfrom flask import Flask, request, render_template\napp = Flask(__name__)\n@app.route('/')\ndefindex():\nreturn render_template('form.html')"
+    },
+    {
+        "page": 379,
+        "text": "Explanation:\nrequest.form is used to access submitted form data\nThe key 'feature1' corresponds to the name attribute in the HTML input\nExample File Structure\nform.html Template\n@app.route('/predict', methods=['POST'])\ndefpredict():\n    value = request.form['feature1']\nreturnf\"Received input: {value}\"\n• \n• \nmy_app/\n├── app.py\n├── templates/\n│   └── form.html\n<!DOCTYPE html>\n<html>\n<head>\n<title>Prediction Input</title>\n</head>\n<body>\n<h2>Enter Input</h2>\n<form action=\"/predict\" method=\"post\">\n<inputtype=\"text\" name=\"feature1\">\n<button type=\"submit\">Submit</button>\n</form>\n</body>\n</html>"
+    },
+    {
+        "page": 380,
+        "text": "Summary\nUse <form> in your HTML to collect user input\nUse request.form['input_name'] in your Flask route to read submitted data\nForms enable dynamic interaction with your web app, such as sending input to\na model or triggering analysis\n• \n• \n• "
+    }
+]

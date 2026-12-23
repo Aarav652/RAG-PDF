@@ -1,0 +1,42 @@
+[
+    {
+        "page": 301,
+        "text": "Machine Learning Problem-Solving\nSteps\nIn order to solve machine learning problems, we follow a structured approach that\nhelps ensure accuracy, clarity, and effectiveness. Here are the main steps involved:\n1. Look at the Big Picture\nUnderstand the overall problem you’re solving. Define your objective clearly —\nwhat does success look like?\n2. Get the Data\nCollect relevant and quality data from reliable sources. Without data, there’s no\nmachine learning.\n3. Explore and Visualize the Data\nAnalyze and visualize data to uncover patterns, trends, and anomalies. This step\nhelps you understand what you’re working with.\n4. Prepare the Data\nClean, transform, and format the data. Handle missing values, normalize features,\nand split the data into training and testing sets.\n5. Select a Model and Train It\nChoose a suitable machine learning algorithm and train it using your data. This is\nwhere your model learns from patterns."
+    },
+    {
+        "page": 302,
+        "text": "6. Fine-Tune Your Model\nOptimize hyperparameters, try different techniques, and improve performance\nthrough iteration.\n7. Present Your Solution\nExplain your model’s results using visuals, metrics, and clear language so\nstakeholders can understand and make decisions.\n8. Launch, Monitor, and Maintain\nDeploy the model in the real world, monitor its performance, and update it\nregularly as new data arrives."
+    },
+    {
+        "page": 303,
+        "text": "Datasets for Machine Learning\nMachine Learning requires quality datasets for training and testing models. Some\npopular sources include:\nOpenML.org – A collaborative platform offering a wide range of datasets with\nmetadata and tools for benchmarking.\nUCI Machine Learning Repository – One of the oldest and most widely used\nsources for machine learning datasets.\nKaggle – A data science community offering large-scale, real-world datasets\nand competitions.\n• \n• \n• "
+    },
+    {
+        "page": 304,
+        "text": "Quick Training with Scikit-learn (CSV\nData)\nThis guide walks you through training a model on your own CSV dataset using\nscikit-learn.\n1. Import Libraries\n2. Load Your CSV File\n3. Separate Features and Label\n4. Train the Model\nThe model is now trained on your complete dataset.\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\ndata = pd.read_csv('data.csv') # Replace with your actual CSV file path\nX = data.iloc[:,:-1] # All columns except the last as features\ny = data.iloc[:,-1] # Last column as label\nmodel = RandomForestClassifier()\nmodel.fit(X, y)"
+    },
+    {
+        "page": 305,
+        "text": "5. Inference\npredictions = model.predict(X) # Predict on the same/new data (for demonstration)\nprint(predictions) # Display predictions"
+    },
+    {
+        "page": 306,
+        "text": "Evaluating Performance of ML Models\nWhen we build a machine learning model, especially a classification model (which\npredicts categories like “spam” or “not spam”, “dog” or “cat”), it’s important to\nmeasure how well the model is performing.\nOne of the most basic ways to evaluate a classification model is accuracy.\nWhat is Accuracy?\nIn simple terms, accuracy tells us how often the model was right.\nIf you gave your model 100 questions to answer, and it got 90 of them correct, its\naccuracy would be:\nSo, accuracy is just the fraction of predictions the model got right.\nEvaluating Accuracy\nAccuracy = (Correct Predictions) / (Total Predictions)\nThis is the simplest and most intuitive way to check if the model is doing a good\njob.\nAccuracy = Correct Predictions / Total Predictions =90/100=90%"
+    },
+    {
+        "page": 307,
+        "text": "Gurgaon House Price Prediction Model\nWhy Are We Building This?\nGurgaon, a rapidly growing city in India, has seen a sharp rise in real estate\ndevelopment over the past decade. With its proximity to Delhi, booming IT hubs,\nand modern infrastructure, Gurgaon has become a major attraction for both\nhomebuyers and investors. However, the real estate market here is highly dynamic\nand often difficult to assess without proper data-driven tools.\nWe’re building a Gurgaon house price prediction model to help:\nUnderstand how factors like location, size, number of rooms, and amenities\naffect property prices in Gurgaon.\nAssist buyers in identifying fair prices based on historical trends.\nHelp sellers estimate an appropriate asking price.\nEmpower real estate agents and platforms to improve recommendations and\nnegotiations.\nHow Will We Build It?\nWhile we don’t have access to a large, clean dataset of house prices in Gurgaon\nright now, we will use a well-known and cleaned dataset—the California housing\ndataset—as a proxy. This will allow us to build, test, and evaluate a working model\nwith real-world variables like:\nMedian income of the area\nProximity to the city center\nNumber of rooms\nLatitude and longitude\nPopulation density\n• \n• \n• \n• \n• \n• \n• \n• \n• "
+    },
+    {
+        "page": 308,
+        "text": "We’ll treat this as a simulation: suppose the California data is Gurgaon data, and\nsuppose we are building this model for a neighborhood where both you and I live\nor work nearby.\nOnce the model is developed and understood, we can later adapt the same\napproach to real Gurgaon data when available, using the same techniques and\nlogic."
+    },
+    {
+        "page": 309,
+        "text": "Revisiting Steps to solve this problem\nUnderstanding the Problem\nBefore we build the model, we need to understand what kind of machine learning\nproblem we are solving.\nFirst, we’ll check if this is a supervised or unsupervised learning task. Since we\nhave historical data with house prices (our target), and we want to predict the price\nof a house based on input features, this is a supervised learning problem.\nNext, we observe that the model is predicting one continuous label — the price of\na house — based on several input features. This makes it a univariate regression\nproblem."
+    },
+    {
+        "page": 310,
+        "text": "Measuring Errors (RMSE & MAE)\nAfter training our regression model, we need to evaluate how good its predictions\nare. Two common metrics used for this are MAE and RMSE.\n1. Mean Absolute Error (MAE)\nMAE stands for Mean Absolute Error. It calculates the average of the absolute\ndifferences between the predicted and actual values.\nFormula: MAE = (1/n) × sum of |actual - predicted|\nIt treats all errors equally, no matter their size.\nMAE is based on the Manhattan norm (also called L1 norm), which measures\ndistance by summing absolute values.\n2. Root Mean Squared Error (RMSE)\nRMSE stands for Root Mean Squared Error. It calculates the square root of the\naverage of squared differences between predicted and actual values.\nFormula: RMSE = sqrt((1/n) × sum of (actual - predicted)²)\nRMSE gives more weight to larger errors because it squares them.\nRMSE is based on the Euclidean norm (also called L2 norm), which measures\nstraight-line distance.\nSummary\nUse MAE when all errors should be treated equally.\nUse RMSE when larger errors should be penalized more.\n• \n• \n• \n• \n• \n• "
+    }
+]

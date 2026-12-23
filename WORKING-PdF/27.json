@@ -1,0 +1,42 @@
+[
+    {
+        "page": 261,
+        "text": "Uniform Distribution\nWhat It Is:\nA uniform distribution is when every outcome is equally likely.\nSimple Example: Rolling a Fair Die\nPossible outcomes: {1, 2, 3, 4, 5, 6}\nEach number has a 1/6 chance → That’s a discrete uniform distribution\nContinuous Version:\nLet’s say we randomly pick a number between 0 and 1.\nEvery value in that range is equally likely.\nThat’s a continuous uniform distribution.\nGraphs to Visualize\n1. Discrete Uniform (like a die roll)\n• \n• \n• \n• \nOutcome: 1 2 3 4 5 6\nProbability:|---|---|---|---|---|---|\n1/6for each → flat bars"
+    },
+    {
+        "page": 262,
+        "text": "Discrete Uniform Distribution Formula:\nP(X = x) = 1 / n\nWhere n is the number of possible outcomes (e.g., for a 6-sided die, P(rolling\na 4) = 1/6)\n2. Continuous Uniform (0 to 1)\nIt’s just a flat horizontal line from x = 0 to x = 1\nThe probability density is constant (say 1.0) across that interval\nContinuous Uniform Distribution Formula:\nf(x) = 1 / (b - a) for values between a and b\nOutside the range a to b, the probability is 0\nWhy It’s Useful in Data Science\nIt models pure randomness\nIt’s used to simulate random choices\nUsed in Generating random numbers (np.random.uniform)\nIn Code (Python):\n• \n• \n• \n• \n• \n• \n• \nimport numpy as np\nimport matplotlib.pyplot as plt\n# Continuous uniform from 0 to 1\nsamples = np.random.uniform(0,1,10000)\nplt.hist(samples, bins=50, density=True, alpha=0.6, color='skyblue')\nplt.title(\"Continuous Uniform Distribution (0 to 1)\")\nplt.xlabel(\"Value\")"
+    },
+    {
+        "page": 263,
+        "text": "You’ll see a flat histogram showing uniform probability.\nSummary:\nProperty Uniform Distribution\nType Discrete or Continuous\nShape Flat\nReal-world example Die roll, random number gen\nPython function np.random.uniform(a, b)\nplt.ylabel(\"Probability Density\")\nplt.grid(True)\nplt.show()"
+    },
+    {
+        "page": 264,
+        "text": "What is the Binomial Distribution?\nThe binomial distribution models the number of successes in a fixed number\nof independent yes/no experiments, where each has the same probability of\nsuccess.\nThink of this:\nToss a coin 10 times\nWhat’s the probability of getting exactly 6 heads?\nThat’s a binomial problem.\nKey Ingredients:\nn = number of trials (e.g., 10 tosses)\np = probability of success (e.g., 0.5 for heads)\nx = number of successes (e.g., 6 heads)\nPlain Text Formula:\nP(X = x) = C(n, x) × p^x × (1 - p)^(n - x)\nWhere:\nC(n, x) is “n choose x” = combinations = number of ways to pick x\nsuccesses out of n\np^x is the probability of x successes\n(1 - p)^(n - x) is the probability of the remaining being failures\n• \n• \n• \n• \n• \n• \n• \n• "
+    },
+    {
+        "page": 265,
+        "text": "Example:\n10 coin tosses, what’s the probability of exactly 6 heads?\nn = 10\nx = 6\np = 0.5\nP(6heads) = C(10, 6) * 0.56 * 0.54 = 210 * (0.015625) * (0.0625) ≈ 0.205\nSo there’s a ~20.5% chance you’ll get exactly 6 heads in 10 tosses.\nIn Python:\nWhen to Use:\nEmail campaign: Will 40 out of 100 people click the link?\nQuality check: How many out of 10 products will be defective?\nA/B testing: Will 60 out of 200 visitors convert?\nSummary:\nConcept Value\nType Discrete\n• \n• \n• \nfrom scipy.stats import binom\n# Probability of exactly 6 heads in 10 tosses (p = 0.5)\nprob = binom.pmf(k=6, n=10, p=0.5)\nprint(prob) # Output: ~0.205\n• \n• \n• "
+    },
+    {
+        "page": 266,
+        "text": "Concept Value\nFormula P(X = x) = C(n, x) * p^x * (1 - p)^(n - x)\nPython scipy.stats.binom.pmf(x, n, p)\nUsed for Count of successes in repeated trials"
+    },
+    {
+        "page": 267,
+        "text": "Normal Distribution (a.k.a. Gaussian Distribution)\nBefore we dive into the details, let’s understand two key concepts related to\nnormal distribution, mean, and standard deviation.\n1. What is Mean?\nThe mean (or average) of a dataset is the sum of all values divided by the number\nof values.\nFormula:\nmean = (x1 + x2 + x3 + … + xn) / n\nIt represents the central value of the data.\n2. What is Standard Deviation?\nThe standard deviation measures how spread out the numbers are from the mean.\nSteps to calculate standard deviation:\nFind the mean\nSubtract the mean from each value and square the result\nTake the average of these squared differences (this is the variance)\nTake the square root of the variance\nFormula:\nstandard deviation (sigma) = sqrt( (1/n) * sum((xi - mean)^2) )\nA smaller standard deviation means the data points are close to the mean. A larger\nstandard deviation means the data is more spread out.\n1. \n2. \n3. \n4. "
+    },
+    {
+        "page": 268,
+        "text": "What is Normal Distribution?\nA normal distribution is a continuous probability distribution that is bell-\nshaped and symmetric around the mean.\nIt describes variables where:\nMost values cluster around the average (mean).\nExtreme values (very high or low) are rare.\nThink of:\nHeights of people\nTest scores\nMeasurement errors\nAll tend to follow a normal curve.\nKey Properties:\nMean (μ): Center of the distribution\nStandard Deviation (σ): Spread of the distribution\nShape of the Curve:\nBell-shaped\nSymmetrical\nPeaks at the mean\nAbout 68% of the data lies within ±1σ, 95% within ±2σ, 99.7% within ±3σ →\nThis is the famous 68–95–99.7 Rule\n• \n• \n• \n• \n• \n• \n• \n• \n• \n• \n• "
+    },
+    {
+        "page": 269,
+        "text": "Formula (Plain Text):\nf(x) = (1 / (σ * sqrt(2π))) * e^(-(x - μ)² / (2σ²))\nWhere:\nμ = mean\nσ = standard deviation\ne = Euler’s number (≈ 2.718)\nπ = pi (≈ 3.14159)\nThis gives the probability density for a given value x.\nYou don’t need to memorize this formula — but understanding its shape and\nbehavior is essential.\nIn Python:\n• \n• \n• \n• \nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy.stats import norm\n# Generate values\nx = np.linspace(-4,4,1000)\nmean =0\nstd_dev =1\n# Get the probability density\ny = norm.pdf(x, loc=mean, scale=std_dev)\n# Plot\nplt.plot(x, y)\nplt.title(\"Standard Normal Distribution (μ=0, σ=1)\")\nplt.xlabel(\"x\")\nplt.ylabel(\"Probability Density\")"
+    },
+    {
+        "page": 270,
+        "text": "Summary\nProperty Value\nType Continuous\nShape Bell curve\nKey parameters Mean (μ), Std. Dev (σ)\nFormula f(x) = (1 / (σ√2π)) * e^(-(x - μ)² / 2σ²)\nPython scipy.stats.norm.pdf(x, μ, σ)\nplt.grid(True)\nplt.show()"
+    }
+]

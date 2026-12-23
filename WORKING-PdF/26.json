@@ -1,0 +1,42 @@
+[
+    {
+        "page": 251,
+        "text": "Practice Questions\nA box contains 4 red, 3 green, and 2 blue balls. One ball is picked at random.\nWhat is the probability that the ball is not green?\nTwo coins are tossed. What is the probability of getting at least one head?\nA number is chosen at random from the set {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}.\nWhat is the probability that the number is a multiple of 3 or 5?\nA bag contains 6 white and 4 black balls. Two balls are drawn with\nreplacement.\nWhat is the probability that both are white?\nA student knows the answer to 70% of the questions on a test.\nIf one question is selected at random, what is the probability that the student \ndoesn’t know the answer?\n1. \n2. \n3. \n4. \n5. \n"
+    },
+    {
+        "page": 252,
+        "text": "Conditional Probability - An Intuitive\nIntroduction\nWhat is Conditional Probability?\nConditional probability is the probability of an event A occurring, given that\nanother event B has already occurred. It helps us update our understanding based\non new information.\nWe denote it as:\nP(A/B) = P(A and B) / P(B)\nThis is read as: “The probability of A given B.”\nLaw of Total Probability\nThe Law of Total Probability helps you find the probability of an event A  by\nbreaking it down based on other known events B1, B2, …, Bn.\nFormula:\nP(A) = P(A/B1) * P(B1) + P(A/B2) * P(B2) + … + P(A/Bn) * P(Bn)\nConditions to Use This Law:\nPartition of the Sample Space\nThe events B1, B2, …, Bn must: \nBe mutually exclusive (no overlap):\nNo two events can happen at the same time.\n1. \n1. \n"
+    },
+    {
+        "page": 253,
+        "text": "Be collectively exhaustive:\nTogether, they cover the entire sample space.\nKnown Probabilities\nYou must know: \nP(Bi) for each event in the partition.\nP(A/Bi), the conditional probability of A given Bi.\nP(Bi) > 0\nThe probability of each Bi must be greater than 0, since you can’t condition on\nan impossible event.\nReal-life Analogy\nSuppose you have a box containing:\n5 red balls\n3 blue balls\n2 green balls\nNow, you’re told that the ball picked is not green. What is the probability that it’s\nred?\nLet:\nA = ball is red\nB = ball is not green\nNow, out of the 8 balls that are not green (5 red + 3 blue), 5 are red.\nSo: P(Red / Not Green) = 5 / 8\nFormula Breakdown\nIf we know:\nP(A and B): The probability that both A and B happen\nP(B): The probability that B happens\n2. \n2. \n1. \n2. \n3. \n• \n• \n• \n• \n• \n• \n• \n"
+    },
+    {
+        "page": 254,
+        "text": "Then: P(A / B) = P(A and B) / P(B)\nThis means: among all the outcomes where B occurs, how many also include A?\nExample Problem\nA class has 60% boys and 40% girls. 30% of the boys and 10% of the girls play\nfootball. If a randomly selected student is a football player, what is the probability\nthat the student is a boy?\nLet:\nB = student is a boy → P(B) = 0.6\nG = student is a girl → P(G) = 0.4\nF = student plays football\nP(F / B) = 0.3\nP(F / G) = 0.1\nNow calculate the total probability that a student plays football:\nP(F) = P(F / B) * P(B) + P(F / G) * P(G)\nP(F) = 0.3 * 0.6 + 0.1 * 0.4 = 0.18 + 0.04 = 0.22\nNow use conditional probability to find P(B / F):\nP(B / F) = (P(F / B) * P(B)) / P(F)\nP(B / F) = 0.18 / 0.22 ≈ 0.818\nSo, there’s about an 81.8% chance that a football player is a boy.\nCommon Mistakes to Avoid\nConfusing P(A / B) with P(B / A)\nForgetting to divide by P(B)\nAssuming P(A / B) is the same as P(B / A) — they are not\n• \n• \n• \n• \n• \n• \n• \n• \n"
+    },
+    {
+        "page": 255,
+        "text": "Bayes’ Theorem\nBayes’ Theorem is written as:\nP(A / B) = [P(B / A) * P(A)] / P(B)\nwhere:\nP(A / B) is the probability of event A occurring given that event B has\noccurred.\nP(B / A) is the probability of event B occurring given that event A has\noccurred.\nP(A) is the prior probability of event A.\nThis can also be interpreted as: P(A / B) = [P(B / A) * P(A)] / [P(B / A) * P(A) + P(B /\nNo A) * P(No A)]\nIt calculates the probability of event A given that event B has occurred, using the\nknown conditional probability of B given A.\nProof of Bayes’ Theorem\nWe start with the definition of conditional probability:\nP(A / B) = P(A and B) / P(B)\nP(B / A) = P(A and B) / P(A)\nFrom equation (2), we can write:\nP(A and B) = P(B / A) * P(A)\nNow substitute this into equation (1):\nP(A / B) = [P(B / A) * P(A)] / P(B)\n• \n• \n• \n1. \n2. \n"
+    },
+    {
+        "page": 256,
+        "text": "This is Bayes’ Theorem.\nExample: Medical Test Problem\nSuppose a disease affects 1% of the population. A test for the disease has the\nfollowing characteristics:\nIf a person has the disease, the test is positive 99% of the time → P(Positive /\nDisease) = 0.99\nIf a person does not have the disease, the test is positive 5% of the time →\nP(Positive / No Disease) = 0.05\nThe chance of having the disease → P(Disease) = 0.01\nThe chance of not having the disease → P(No Disease) = 0.99\nA person takes the test and gets a positive result. What is the probability they\nactually have the disease?\nLet:\nA = Disease\nB = Positive test\nWe apply Bayes’ Theorem:\nP(Disease / Positive) = [P(Positive / Disease) * P(Disease)] / P(Positive)\nFirst, calculate P(Positive):\nP(Positive) = P(Positive / Disease) * P(Disease) + P(Positive / No Disease) * P(No\nDisease)\nP(Positive) = 0.99 * 0.01 + 0.05 * 0.99\nP(Positive) = 0.0099 + 0.0495 = 0.0594\nNow calculate P(Disease / Positive):\nP(Disease / Positive) = 0.0099 / 0.0594 ≈ 0.1667\n• \n• \n• \n• \n• \n• \n"
+    },
+    {
+        "page": 257,
+        "text": "Conclusion: Even though the test is 99% accurate, the probability that a person\nactually has the disease given a positive result is only 16.67%. This is because the\ndisease is very rare, and false positives affect the result significantly.\n"
+    },
+    {
+        "page": 258,
+        "text": "Probability Distributions\nWhat is a Probability Distribution?\nImagine you’re analyzing real-world data — sales, weather, clicks, heights, etc.\nYou’ll notice:\nSome values are more likely than others.\nThere’s a pattern to how data is spread.\nThat pattern is described by a probability distribution.\nIn short:\nA probability distribution tells you how likely different outcomes are.\nWhat is a Probability Distribution?\nA probability distribution is a mathematical function or table that:\nAssigns probabilities to all possible outcomes of a random process.\nThere are two types:\n1. Discrete Probability Distribution\nFor outcomes you can count (e.g. number of heads in 3 coin tosses).\nExample: Binomial Distribution\nThink: “What’s the probability I get exactly 2 heads in 3 coin tosses?”\n• \n• \n• \n• \n• "
+    },
+    {
+        "page": 259,
+        "text": "2. Continuous Probability Distribution\nFor outcomes that can be any number in a range (e.g. height, weight).\nExample: Normal Distribution\nThink: “What’s the probability someone’s height is between 165 cm and 170\ncm?”\nA Simple Analogy\nLet’s say you roll a die:\nOutcomes = {1, 2, 3, 4, 5, 6}\nEach has a probability of 1/6\nThis is a uniform distribution (discrete).\nNow imagine measuring people’s heights:\nYou don’t get fixed values.\nInstead, you get a curve — most people around average height, fewer very\nshort or very tall.\nThat’s a normal distribution (continuous).\nWhy Are Distributions Useful in Data Science?\nModel real-world randomness (user behavior, errors, arrivals, etc.)\nMake predictions (how likely is a customer to buy?)\nRun simulations\n• \n• \n• \n• \n• \n• \n1. \n2. \n3. "
+    },
+    {
+        "page": 260,
+        "text": "Summary:\nType Example Used For\nDiscrete Binomial, Poisson Count of events\nContinuous Normal, Uniform Measuring quantities"
+    }
+]

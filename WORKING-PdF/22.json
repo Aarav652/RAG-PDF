@@ -1,0 +1,42 @@
+[
+    {
+        "page": 211,
+        "text": "1. ON UPDATE CASCADE\nDefinition: If the value in the parent table (i.e., the referenced column) is updated,\nthe corresponding foreign key value in the child table is automatically updated to\nmatch.\nExample: Suppose we update a class_id in the classes table:\nThen all students in the students table whose class_id was 1 will\nautomatically be updated to 10.\n2. ON DELETE SET NULL\nDefinition: If a row in the parent table is deleted, the foreign key in the child table\nwill be set to NULL for all matching rows.\nExample: If we delete a class from the classes table:\nThen all students in the students table who were in class 2 will have their \nclass_id set to NULL, indicating that they are no longer assigned to a class.\nWhy Use These Options?\nON UPDATE CASCADE is useful when the primary key of the parent table might\nchange (rare but possible).\nON DELETE SET NULL is helpful when you want to preserve child records but\nindicate that the relationship has been broken.\nUPDATE classes SET class_id =10 WHERE class_id =1;\nDELETE FROM classes WHERE class_id =2;\n• \n• \n"
+    },
+    {
+        "page": 212,
+        "text": "Alternatives\nON DELETE CASCADE: Deletes the child rows when the parent row is deleted.\nON DELETE RESTRICT: Prevents deletion if any child rows exist.\nON DELETE NO ACTION: Same as RESTRICT in MySQL.\nON DELETE SET DEFAULT: Not supported in MySQL (but available in some\nother DBMSs).\n• \n• \n• \n• \n"
+    },
+    {
+        "page": 213,
+        "text": "MySQL Joins – A Simple Guide\nWhen we have data split across multiple tables, we use joins to combine that data\nand get the full picture.\nLet’s say we have two tables:\nstudents\nid name\n1 Alice\n2 Bob\nmarks\nstudent_id subject score\n1 Math 95\n2 Math 88\n2 Science 90\nNow let’s see the most common types of joins.\n1. INNER JOIN\nWe are telling MySQL to include only the rows that have matching values in both\ntables.\nSELECT students.name, marks.subject, marks.score\nFROM students\nINNER JOIN marks ON students.id= marks.student_id;\n"
+    },
+    {
+        "page": 214,
+        "text": "This will show only students who have marks recorded. If a student has no marks,\nthey will not appear in the result.\n2. LEFT JOIN (or LEFT OUTER JOIN)\nWe are telling MySQL to include all students, even if they don’t have any marks. If\nthere’s no match in the marks table, it will show NULL.\nThis is useful when we want to list all students, and show marks only if available.\n3. RIGHT JOIN (or RIGHT OUTER JOIN)\nWe are telling MySQL to include all rows from the right table (\nmarks), even if the\nstudent is missing from the students table.\nThis is rarely used unless we expect some marks that don’t have a student record.\n5. CROSS JOIN\nWe are telling MySQL to combine every row in the first table with every row in the\nsecond table.\nSELECT students.name, marks.subject, marks.score\nFROM students\nLEFT JOIN marks ON students.id= marks.student_id;\nSELECT students.name, marks.subject, marks.score\nFROM students\nRIGHT JOIN marks ON students.id= marks.student_id;\n"
+    },
+    {
+        "page": 215,
+        "text": "Use this only when you really want all combinations – it can produce a lot of rows.\nSummary\nJoin Type What it does\nINNER JOIN Only rows with a match in both tables\nLEFT JOIN All rows from the left table, with matched data if any\nRIGHT JOIN All rows from the right table, with matched data if any\nCROSS JOIN All combinations of rows from both tables\nSELECT students.name, marks.subject\nFROM students\nCROSS JOIN marks;\n"
+    },
+    {
+        "page": 216,
+        "text": "Using UNION in MySQL\nThe UNION operator is used to combine the result sets of two or more SELECT\nstatements into a single result.\nIt helps when:\nYou’re pulling similar data from different tables.\nYou want to merge results from multiple queries into one list.\nWhen UNION Works\nSame number of columns in all SELECT statements.\nCompatible data types in corresponding columns.\nColumns will be matched by position, not by name.\nThis combines names and cities from both tables into a single result.\nWhen UNION Doesn’t Work\nIf the number of columns is different:\n• \n• \n1. \n2. \n3. \nSELECT name, city FROM customers\nUNION\nSELECT name, city FROM vendors;\n• \n-- This will throw an error\nSELECT name, city FROM customers\n"
+    },
+    {
+        "page": 217,
+        "text": "If the data types don’t match:\nMySQL will complain that the columns can’t be matched due to type mismatch.\nUNION vs UNION ALL\nBy default, UNION removes duplicate rows. If you want to keep duplicates, use \nUNION ALL:\nUse UNION if:\nYou want a clean list without duplicates.\nUse UNION ALL if:\nYou want performance and don’t care about duplicates.\nOr you expect duplicate values and want to preserve them.\nPractical Use Case Example\nLet’s say you have two tables: students_2023 and students_2024.\nUNION\nSELECT name FROM vendors;\n• \n-- Error if'age'is an integer and'name'is a string\nSELECT age FROM users\nUNION\nSELECT name FROM students\n;\nSELECT name FROM students\nUNION ALL\nSELECT name FROM alumni\n;\n• \n• \n• \n"
+    },
+    {
+        "page": 218,
+        "text": "This gives a combined list of all students across both years, without duplicates.\nSorting the Combined Result\nYou can sort the final output using ORDER BY at the end:\nSELECT name, batch FROM students_2023\nUNION\nSELECT name, batch FROM students_2024;\nSELECT name FROM students_2023\nUNION\nSELECT name FROM students_2024\nORDER BY name\n;\n"
+    },
+    {
+        "page": 219,
+        "text": "MySQL Functions\nFunctions in MySQL are like built-in tools that help you work with data — whether\nyou’re manipulating text, doing math, or working with dates.\nLet’s explore some commonly used functions with simple examples.\n1. CONCAT() – Join strings together\nWe are telling MySQL to combine two or more strings.\nYou can also use it with columns:\n2. NOW() – Get the current date and time\nWe are telling MySQL to give us the current date and time.\nSELECT CONCAT('Hello',' ','World') AS greeting;\n-- Output: Hello World\nSELECT CONCAT(first_name,' ', last_name) AS full_name FROM users;\nSELECT NOW();\n-- Output:2025-05-0314:20:45(example)\n"
+    },
+    {
+        "page": 220,
+        "text": "3. LENGTH() – Find length of a string (in bytes)\nUseful for validations or checking string size.\n4. ROUND() – Round numbers to a specific number of\ndecimal places\n5. DATEDIFF() – Difference between two dates (in\ndays)\nComprehensive List of Useful MySQL Functions\nFunction Description Example Usage\nCONCAT() Combine multiple stringsCONCAT('A', 'B') → \n'AB'\nLENGTH() Length of a string (in\nbytes) LENGTH('Hi') → 2\nSELECT LENGTH('Harry');\n-- Output:5\nSELECT ROUND(12.6789,2);\n-- Output:12.68\nSELECT DATEDIFF('2025-06-01','2025-05-01');\n-- Output:31\n"
+    }
+]

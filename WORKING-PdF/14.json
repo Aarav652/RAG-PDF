@@ -1,0 +1,42 @@
+[
+    {
+        "page": 131,
+        "text": "Summary\n.groupby() helps you summarize large datasets by category\nUse mean(), sum(), count(), .agg() for custom metrics\n.transform() adds values back to original rows\n.filter() keeps only groups that meet conditions\n# Merging & Joining Data\nOften, data is split across multiple tables or files. Pandas lets you combine them\njust like SQL — or even more flexibly!\nSample DataFrames\nMerge Like SQL: pd.merge()\nInner Join (default)\nReturns only matching DeptIDs:\n• \n• \n• \n• \nemployees = pd.DataFrame({\n\"EmpID\":[1,2,3],\n\"Name\":[\"Alice\",\"Bob\",\"Charlie\"],\n\"DeptID\":[10,20,30]\n})\ndepartments = pd.DataFrame({\n\"DeptID\":[10,20,40],\n\"DeptName\":[\"HR\",\"Engineering\",\"Marketing\"]\n})\npd.merge(employees, departments, on=\"DeptID\")"
+    },
+    {
+        "page": 132,
+        "text": "EmpID Name DeptID DeptName\n1 Alice 10 HR\n2 Bob 20 Engineering\nLeft Join\nKeeps all employees, fills NaN where no match.\nRight Join\nKeeps all departments, even if no employee.\nOuter Join\nIncludes all data, fills missing with NaN.\nConcatenating DataFrames\nUse pd.concat() to stack datasets either vertically or horizontally.\npd.merge(employees, departments, on=\"DeptID\", how=\"left\")\npd.merge(employees, departments, on=\"DeptID\", how=\"right\")\npd.merge(employees, departments, on=\"DeptID\", how=\"outer\")"
+    },
+    {
+        "page": 133,
+        "text": "Vertical (rows)\nHorizontal (columns)\nMake sure indexes align when using axis=1\nWhen to Use What?\nUse Case Method\nSQL-style joins (merge keys) pd.merge()\nor .join()\nStack datasets vertically pd.concat([df1, \ndf2])\nCombine different features side-by-side pd.concat([df1, \ndf2], axis=1)\nAlign on index\n.join() or\nmerge with \nright_index=Tru\ne\ndf1 = pd.DataFrame({\"Name\":[\"Alice\",\"Bob\"]})\ndf2 = pd.DataFrame({\"Name\":[\"Charlie\",\"David\"]})\npd.concat([df1, df2])\ndf1 = pd.DataFrame({\"ID\":[1,2]})\ndf2 = pd.DataFrame({\"Score\":[90,80]})\npd.concat([df1, df2], axis=1)"
+    },
+    {
+        "page": 134,
+        "text": "Summary\nUse merge() like SQL joins (inner, left, right, outer)\nUse concat() to stack DataFrames (rows or columns)\nHandle mismatched keys and indexes with care\nMerging and joining are essential for real-world projects\nReading & Writing Files in Pandas\nCSV Files\nRead CSV\nOptions:\nWrite CSV\nExcel Files\nRead Excel\n• \n• \n• \n• \ndf = pd.read_csv(\"data.csv\")\npd.read_csv(\"data.csv\", usecols=[\"Name\",\"Age\"], nrows=10)\ndf.to_csv(\"output.csv\", index=False)\ndf = pd.read_excel(\"data.xlsx\")"
+    },
+    {
+        "page": 135,
+        "text": "Options:\nWrite Excel\nMultiple sheets:\nJSON Files\nRead JSON\nSummary\nread_* and to_* methods for CSV, Excel, JSON\nUse sheet_name for Excel\npd.read_excel(\"data.xlsx\", sheet_name=\"Sales\")\ndf.to_excel(\"output.xlsx\", index=False)\nwith pd.ExcelWriter(\"report.xlsx\")as writer:\n    df1.to_excel(writer, sheet_name=\"Summary\", index=False)\n    df2.to_excel(writer, sheet_name=\"Details\", index=False)\ndf = pd.read_json(\"data.json\")\n• \n• "
+    },
+    {
+        "page": 136,
+        "text": "Introduction to Data Visualization\nWhy Data Visualization is Important\nData visualization is the bridge between raw data and human understanding. When\ndone right, it helps:\nReveal patterns, trends, and correlations in the data.\nCommunicate insights clearly to stakeholders.\nSpeed up decision-making by simplifying complex datasets.\nMake data storytelling engaging and accessible to all.\nA picture is worth a thousand words\n“The greatest value of a picture is when it forces us to notice what we never\nexpected to see.” – John Tukey\nExploratory vs Explanatory Visuals\nExploratory Visualizations\nPurpose: Explore the data, uncover insights, find patterns.\nAudience: You (the data analyst/scientist).\nExample: Pair plots, correlation heatmaps, scatter matrix.\nExplanatory Visualizations\nPurpose: Communicate a specific insight or story.\nAudience: Stakeholders, clients, public.\nExample: A bar chart in a presentation showing sales trends.\n• \n• \n• \n• \n• \n• \n• \n• \n• \n• "
+    },
+    {
+        "page": 137,
+        "text": "Aspect Exploratory Explanatory\nGoal Find insights Communicate insights\nAudience Analyst / Data Scientist Stakeholders / Public\nStyle Raw, fast, flexible Polished, focused, clean\nBasic Principles of Good Visualizations\nClarity\nAvoid clutter. Use labels, legends, and proper axis scales.\nContext\nAlways provide context: What is being measured? Over what time frame? In\nwhat units?\nFocus\nHighlight the key insight. Use colors and annotations to draw attention.\nStorytelling\nDon’t just show data — tell a story. Guide the viewer through a narrative.\nAccessibility\nUse carefully chosen color palettes that enhance readability for all viewers.\nPro Tip:\nAlways ask yourself: “What is the one thing I want the viewer to understand\nfrom this visual?”\n1. \n2. \n3. \n4. \n5. "
+    },
+    {
+        "page": 138,
+        "text": "section1.md 2025-05-11\n1 / 22\nIntroduction to Matplotlib\nToday, we’ll cover the basics of Matplotlib — the most fundamental plotting library in Python. By the end,\nyou’ll understand how to make clean and powerful plots, step by step.\nWhat is matplotlib.pyplot?\nmatplotlib.pyplot is a module in Matplotlib — it's like a paintbrush for your data.\nWe usually import it as plt:\nimport matplotlib.pyplot as plt \nplt is just a short alias to save typing!\nWhat is plt.show()?\nplt.show() is used to display the plot.\nWithout it, in scripts, you might not see the plot window.\nplt.plot([1, 2, 3], [4, 5, 6]) \nplt.show() \nInteracting with the Plot\nWhen a plot appears, you can:\nZoom In/Out\nPan around\nUse arrows to navigate history\nReset to home\nSave as PNG using the disk icon\nThese features are automatically included in the plot window!\nReal Data Example: Sachin Tendulkar’s Runs Over Time\nyears = [1990, 1992, 1994, 1996, 1998, 2000, 2003, 2005, 2007, 2010] \nruns =  [500, 700, 1100, 1500, 1800, 1200, 1700, 1300, 900, 1500] \n "
+    },
+    {
+        "page": 139,
+        "text": "section1.md 2025-05-11\n2 / 22\nplt.plot(years, runs) \nplt.show() \nAdding X and Y Labels\nplt.plot(years, runs) \nplt.xlabel(\"Year\") \nplt.ylabel(\"Runs Scored\") \nplt.title(\"Sachin Tendulkar's Yearly Runs\") \nplt.show() \nMultiple Lines in One Plot\nkohli = [0, 0, 500, 800, 1100, 1300, 1500, 1800, 1900, 2100] \nsehwag = [0, 300, 800, 1200, 1500, 1700, 1600, 1400, 1000, 0] \n \nplt.plot(years, kohli, label=\"Virat Kohli\") \nplt.plot(years, sehwag, label=\"Virender Sehwag\") \n \nplt.xlabel(\"Year\") \nplt.ylabel(\"Runs Scored\") \nplt.title(\"Performance Comparison\") \nplt.legend() \nplt.show() \nWhy label is Better than List in legend\nBad practice:\nplt.plot(years, kohli) \nplt.plot(years, sehwag) \nplt.legend([\"Kohli\", \"Sehwag\"])  # prone to mismatch\nBetter:\nplt.plot(years, kohli, label=\"Kohli\") \nplt.plot(years, sehwag, label=\"Sehwag\") \nplt.legend() "
+    },
+    {
+        "page": 140,
+        "text": "section1.md 2025-05-11\n3 / 22\nUsing Format Strings\nplt.plot(years, kohli, 'ro--', label=\"Kohli\")  # red circles with dashed lines \nplt.plot(years, sehwag, 'g^:', label=\"Sehwag\")  # green triangles dotted \nplt.legend() \nColor and Line Style Arguments\nplt.plot(years, kohli, color='orange', linestyle='--', label=\"Kohli\") \nplt.plot(years, sehwag, color='green', linestyle='-.', label=\"Sehwag\") \nplt.plot(years, runs, color='blue', label=\"Tendulkar\") \nplt.legend() \nLine Width and Layout Tweaks\nplt.plot(years, kohli, linewidth=3, label=\"Kohli\") \nplt.plot(years, sehwag, linewidth=2, label=\"Sehwag\") \nplt.legend() \nplt.grid(True) \nplt.tight_layout() \nplt.show() \nUsing Styles in Matplotlib\nprint(plt.style.available) \nTry a few:\nplt.style.use(\"ggplot\") \n# or \nplt.style.use(\"seaborn-v0_8-bright\") \nXKCD Comic Style\nwith plt.xkcd(): \n    plt.plot(years, kohli, label=\"Kohli\") "
+    }
+]

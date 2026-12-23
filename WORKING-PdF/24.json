@@ -1,0 +1,42 @@
+[
+    {
+        "page": 231,
+        "text": "Example: Employee earning more than department’s average\nWe are telling MySQL: “For each employee, compare their salary with the average\nsalary of their department.”\nTypes of Subqueries\nType Description\nScalar Subquery Returns a single value\nRow Subquery Returns one row with multiple columns\nTable Subquery Returns multiple rows and columns\nCorrelated SubqueryRefers to the outer query inside the subquery\nWhen to Use Subqueries\nWhen your logic depends on calculated values (like averages or counts)\nWhen you need to filter based on dynamic conditions\nWhen you’re breaking down complex queries for readability\nSELECT name, department, salary\nFROM employees e\nWHERE salary >(\n    SELECT AVG(salary)\n    FROM employees\n    WHERE department \n= e.department\n);\n• \n• \n• \n"
+    },
+    {
+        "page": 232,
+        "text": "When to Avoid Subqueries\nWhen the same result can be achieved with a JOIN, which is often faster\nWhen the subquery is being executed repeatedly for every row (correlated\nsubqueries on large tables)\nSummary\nClause Use Case\nWHERE Filter based on the result of a subquery\nFROM Use a subquery as a derived table\nSELECT Add related calculations inline\nSubqueries are powerful for solving multi-step problems and isolating logic, but be\nmindful of performance when working with large data sets.\n• \n• \n"
+    },
+    {
+        "page": 233,
+        "text": "GROUP BY in MySQL\nThe GROUP BY clause is used when you want to group rows that have the same\nvalues in specified columns.\nIt’s usually combined with aggregate functions like COUNT(), SUM(), AVG(), \nMAX(), or MIN().\nWe are telling MySQL:\n“Group these rows together by this column, and then apply an aggregate\nfunction to each group.”\nExample: Count of employees in each department\nHere, we’re grouping all employees by their department and counting how many\nare in each group.\nExample: Average salary per department\nWe are telling MySQL: “Group the data by department, then calculate the\naverage salary for each group.”\nSELECT department, COUNT(*) AS total_employees\nFROM employees\nGROUP BY department;\nSELECT department, AVG(salary) AS avg_salary\nFROM employees\nGROUP BY department;\n"
+    },
+    {
+        "page": 234,
+        "text": "Using GROUP BY with Multiple Columns\nYou can group by more than one column to get more detailed groupings.\nExample: Count by department and job title\nThis will count how many employees hold each job title within each department.\nThe HAVING Clause\nOnce you’ve grouped data using GROUP BY, you might want to filter the groups\nthemselves based on the result of an aggregate function. This is where HAVING\ncomes in.\nHAVING is like WHERE, but it works after the grouping is done.\nExample: Departments with more than 5 employees\nWe are telling MySQL: “First group employees by department, then only show\nthose departments where the total number is greater than 5.”\nSELECT department, job_title, COUNT(*) AS count\nFROM employees\nGROUP BY department, job_title;\nSELECT department, COUNT(*) AS total\nFROM employees\nGROUP BY department\nHAVING COUNT\n(*)>5;\n"
+    },
+    {
+        "page": 235,
+        "text": "Difference Between WHERE and HAVING\nClause Used For Example Use\nWHERE Filters rows before grouping WHERE salary > 50000\nHAVIN\nG Filters groups after grouping HAVING AVG(salary) > \n60000\nYou can also use both together:\nHere’s what’s happening:\nWHERE filters only the active employees.\nGROUP BY groups them by department.\nHAVING filters out departments with low average salary.\nUsing WITH ROLLUP in MySQL\nThe WITH ROLLUP clause in MySQL is used with GROUP BY to add summary rows\n(totals and subtotals) to your result set.\nSummary\nKeyword Role\nGROUP BY Groups rows with same values into summary rows\nHAVING Filters groups based on aggregate results\nSELECT department, AVG(salary) AS avg_salary\nFROM employees\nWHERE status ='active'\nGROUP BY department\nHAVING AVG\n(salary)>60000;\n1. \n2. \n3. \n"
+    },
+    {
+        "page": 236,
+        "text": "Use GROUP BY when you want to aggregate data. Use HAVING when you want to \nfilter those aggregated groups.\n"
+    },
+    {
+        "page": 237,
+        "text": "Stored Procedures in MySQL\nA Stored Procedure is a saved block of SQL code that you can execute later by\ncalling its name.\nIt allows you to group SQL statements and reuse them—just like a function in\nprogramming.\nWhy Use Stored Procedures?\nTo avoid repeating the same SQL logic in multiple places\nTo improve performance by reducing network traffic\nTo encapsulate complex business logic inside the database\nCreating a Stored Procedure\nWhen you create a stored procedure, you need to temporarily change the SQL\nstatement delimiter from \n; to something else like // or $$.\nWhy change the DELIMITER?\nMySQL ends a command at the first ;.\nSince stored procedures contain multiple SQL statements (each ending in ;), we\nneed to tell MySQL not to end the procedure too early.\nSo we temporarily change the delimiter to something else—then switch it back.\n• \n• \n• \n"
+    },
+    {
+        "page": 238,
+        "text": "Example: Simple Procedure to List All Employees\nThis creates a procedure named list_employees.\nCalling a Stored Procedure\nYou use the CALL statement:\nStored Procedure with Parameters\nYou can pass values into procedures using the \nIN keyword.\nExample: Get details of an employee by ID\nDELIMITER //\nCREATE PROCEDURE list_employees()\nBEGIN\n    SELECT * FROM employees;\nEND //\nDELIMITER ;\nCALL list_employees();\nDELIMITER //\nCREATE PROCEDURE get_employee_by_id(IN emp_id INT)\nBEGIN\n    SELECT * FROM employees WHERE id= emp_id;\nEND //\n"
+    },
+    {
+        "page": 239,
+        "text": "Here, IN emp_id INT means:\n“Take an integer input called emp_id when this procedure is called.”\nCall it like this:\nDropping a Stored Procedure\nTo delete a stored procedure:\nThis ensures it doesn’t throw an error if the procedure doesn’t exist.\nSummary\nTask SQL Command\nCreate Procedure CREATE PROCEDURE\nChange Delimiter DELIMITER // (or any unique symbol)\nCall a Procedure CALL procedure_name();\nWith Input ParameterIN param_name data_type\nDrop a Procedure DROP PROCEDURE IF EXISTS procedure_name;\nDELIMITER ;\nCALL get_employee_by_id(3);\nDROP PROCEDURE IF EXISTS get_employee_by_id;\n"
+    },
+    {
+        "page": 240,
+        "text": "Best Practices\nAlways give clear names to procedures.\nUse IN, OUT, or INOUT for flexible parameter handling.\nKeep business logic in the database only if it improves clarity or performance.\n• \n• \n• \n"
+    }
+]

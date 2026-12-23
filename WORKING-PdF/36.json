@@ -1,0 +1,42 @@
+[
+    {
+        "page": 351,
+        "text": "Activation Function\nThis function adds non-linearity to the output of neurons, helping networks model\ncomplex patterns.\nCommon activation functions:\nReLU: Rectified Linear Unit\nSigmoid: squashes output between 0 and 1\nTanh: squashes output between -1 and 1\nPerceptrons typically use a step function as the activation, but modern neural\nnets often use ReLU.\nEpoch\nOne epoch means one full pass over the entire training dataset. Multiple epochs\nare used so the model can keep refining its understanding.\n• \n• \n• "
+    },
+    {
+        "page": 352,
+        "text": "Training a Perceptron with scikit-learn\n1. Import Libraries\n2. Create and Split Data\n3. Initialize the Perceptron\nfrom sklearn.linear_model import Perceptron\nfrom sklearn.datasets import make_classification\nfrom sklearn.model_selection import train_test_split\nX, y = make_classification(n_samples=1000, n_features=10, n_classes=2,\nrandom_state=42)\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42)\nclf = Perceptron(\n    max_iter=1000, # Maximum number of epochs\n    eta0=0.1, # Learning rate\n    random_state=42, # For reproducibility\n    tol=1e-3, # Stop early if improvement is smaller than this\n    shuffle=True # Shuffle data each epoch\n)"
+    },
+    {
+        "page": 353,
+        "text": "4. Train the Model\nUnder the hood, this performs the following steps:\nLoops through the data up to max_iter times (epochs)\nComputes predictions\nIf a prediction is wrong, updates weights\n5. Evaluate the Model\nImportant Hyperparameters Recap:\nHyperparameter Description\nmax_iter Number of epochs (passes over training data)\neta0 Learning rate\ntol Tolerance for stopping early\nshuffle Whether to shuffle data between epochs\nrandom_state Seed for reproducibility\nclf.fit(X_train, y_train)\n• \n• \n• \naccuracy = clf.score(X_test, y_test)\nprint(f\"Accuracy: {accuracy:.2f}\")"
+    },
+    {
+        "page": 354,
+        "text": "TensorFlow vs Keras vs PyTorch\nDeep learning has transformed industries—from self-driving cars to language\nmodels like ChatGPT. But behind the scenes, there are powerful libraries that make\nall of this possible: TensorFlow, Keras, and PyTorch. Today, we’ll explore:\nWhy and how each library was created\nHow they differ in philosophy and design\nWhat a “backend” means in Keras\nWhich one might be right for you\nA Brief History\n1. TensorFlow\nReleased: 2015 by Google Brain\nLanguage: Python (but has C++ core)\nGoal: Provide an efficient, production-ready, and scalable library for deep\nlearning.\nTensorFlow is a computational graph framework, meaning it represents\ncomputations as nodes in a graph.\nOpen sourced in 2015, TensorFlow quickly became the go-to library for many\ncompanies and researchers.\nFun Fact: TensorFlow was a spiritual successor to Google’s earlier tool called \nDistBelief.\n2. Keras\nReleased: 2015 by François Chollet\n• \n• \n• \n• \n• \n• \n• \n• \n• \n• "
+    },
+    {
+        "page": 355,
+        "text": "Goal: Make deep learning simple, intuitive, and user-friendly.\nKeras was originally just a high-level wrapper over Theano and TensorFlow,\nmaking it easier to build models with fewer lines of code.\nKeras introduced the idea of writing deep learning models like stacking Lego\nblocks.\nKeras was not a full deep learning engine—it needed a “backend” to actually do\nthe math\n3. PyTorch\nReleased: 2016 by Facebook AI Research (FAIR)\nLanguage: Python-first, with a strong integration to NumPy\nGoal: Make deep learning flexible, dynamic, and easier for research.\nPyTorch uses dynamic computation graphs, meaning the graph is built on the\nfly, allowing for more intuitive debugging and flexibility.\nPyTorch gained massive popularity in academia and research because of its\nPythonic nature and simplicity.\nIn a nut shell…\nFeature TensorFlow Keras PyTorch\nDeveloped\nBy Google\nFrançois\nChollet\n(Google)\nFacebook (Meta)\nLevel Low-level & high-\nlevel\nHigh-level\nonly\nLow-level (with\nsome high-level\nAPIs)\nComputation\nGraph\nStatic (TensorFlow\n1.x), Hybrid (2.x)\nDepends on\nbackend Dynamic\nEase of Use Very high High\n• \n• \n• \n• \n• \n• \n• "
+    },
+    {
+        "page": 356,
+        "text": "Feature TensorFlow Keras PyTorch\nMedium (Better in\n2.x)\nDebugging Harder (in 1.x),\nEasier in 2.x Easy Very easy (Pythonic)\nProduction-\nready Yes\nYes (via\nTensorFlow\nbackend)\nGaining ground\nResearch\nusage Moderate Moderate Very high\nWhat Is a “Backend” in Keras?\nKeras itself doesn’t perform computations like matrix multiplications or gradient\ndescent. It’s more like a user interface or a frontend. It delegates the heavy lifting\nto a backend engine.\nSupported Backends Over Time:\nTheano (now discontinued)\nTensorFlow (default backend now)\nCNTK (Microsoft, also discontinued)\nPlaidML (experimental support)\nYou can think of Keras as the steering wheel, while TensorFlow or Theano was the \nengine under the hood.\nIn TensorFlow 2.0 and later, Keras is fully integrated as tf.keras, eliminating the\nneed to manage separate backends.\n• \n• \n• \n• "
+    },
+    {
+        "page": 357,
+        "text": "TensorFlow vs PyTorch: The Real Battle\nArea TensorFlow PyTorch\nEase of\nDeployment\nTensorFlow Serving, TFX,\nTensorFlow Lite\nTorchServe, ONNX, some\ncatching up\nMobile\nSupport Excellent (TF Lite, TF.js) Improving but limited\nDynamic\nGraphs\nTF 1.x: No, TF 2.x: Yes (via\nAutograph) Native support\nCommunity Large, especially in productionMassive in academia\nPerformance Highly optimized Also strong, especially for\nGPUs\nWhich One Should You Learn First?\nBeginner? → Start with Keras via TensorFlow 2.x (tf.keras). It’s simple and\nproduction-ready.\nResearcher or experimenting a lot? → Use PyTorch.\nLooking for deployment & scalability? → TensorFlow is very robust.\n• \n• \n• "
+    },
+    {
+        "page": 358,
+        "text": "Installing TensorFlow 2.0\nToday we will install TensorFlow 2.0, which is a powerful library for machine\nlearning and deep learning tasks. TensorFlow 2.0 simplifies the process of building\nand training models, making it more user-friendly compared to its predecessor."
+    },
+    {
+        "page": 359,
+        "text": "Understanding and Visualizing the\nMNIST Dataset with TensorFlow\nThe MNIST dataset is like the “Hello World” of deep learning. It contains 70,000\ngrayscale images of handwritten digits (0–9), each of size 28x28 pixels. Before we\ntrain a neural network, it’s important to understand what we’re working with.\nToday we’ll:\nLoad the MNIST dataset using TensorFlow\nVisualize a few digit samples\nUnderstand the data format\nStep 1: Load the Dataset\nTensorFlow provides a built-in method to load MNIST, so no extra setup is needed.\nOutput:\n• \n• \n• \nimport tensorflow as tf\nimport matplotlib.pyplot as plt\n# Load dataset\n(x_train, y_train),(x_test, y_test)= tf.keras.datasets.mnist.load_data()\n# Check the shape\nprint(\"Training data shape:\", x_train.shape)\nprint(\"Training labels shape:\", y_train.shape)"
+    },
+    {
+        "page": 360,
+        "text": "We have 60,000 training images and 10,000 test images.\nEach image is 28x28 pixels.\nEach label is a number from 0 to 9.\nStep 2: Visualize Sample Digits\nLet’s look at a few images to get a feel for the dataset:\nThis will display the first 10 handwritten digits with their corresponding labels\nabove them.\nWhat You Should Notice\nThe digits vary in writing style, which makes this dataset great for teaching\ncomputers to generalize.\nAll images are normalized 28x28 grayscale—no color channels.\nThe label is not embedded in the image; it’s provided separately.\nTraining data shape:(60000,28,28)\nTraining labels shape:(60000,)\n• \n• \n• \n# Plot first 10 images with their labels\nplt.figure(figsize=(10,2))\nfor i inrange(10):\n    plt.subplot(1,10, i +1)\n    plt.imshow(x_train[i], cmap=\"gray\")\n    plt.axis(\"off\")\n    plt.title(str(y_train[i]))\nplt.tight_layout()\nplt.show()\n• \n• \n• "
+    }
+]

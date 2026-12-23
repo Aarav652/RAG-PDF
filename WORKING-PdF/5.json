@@ -1,0 +1,42 @@
+[
+    {
+        "page": 41,
+        "text": "Method Description Example\ndiscard(x) Removes x from the set (does\nnot raise an error if not found).my_set.discard(3)\npop() Removes and returns a random\nelement. my_set.pop()\nclear() Removes all elements from the\nset. my_set.clear()\ncopy() Returns a shallow copy of the\nset.\nnew_set =\nmy_set.copy()\nSet Operations\nOperation DescriptionExample\nunion(set2)\nReturns a\nnew set\nwith all\nunique\nelements\nfrom both\nsets.\nset1.union(set2)\nintersection(set2)\nReturns a\nset with\nelements\ncommon to\nboth sets.\nset1.intersection(set2)\ndifference(set2)\nReturns a\nset with\nelements in \nset1 but\nnot in \nset2.\nset1.difference(set2)\nsymmetric_difference(set2) set1.symmetric_difference(set2)\n"
+    },
+    {
+        "page": 42,
+        "text": "Operation DescriptionExample\nReturns a\nset with\nelements in\neither \nset1 or \nset2, but\nnot both.\nissubset(set2)\nReturns \nTrue if \nset1 is a\nsubset of \nset2.\nset1.issubset(set2)\nissuperset(set2)\nReturns \nTrue if \nset1 is a\nsuperset of \nset2.\nset1.issuperset(set2)\nExample Usage:\nIn Python, sets support intuitive operators for common operations like union (|),\nintersection (&), difference (-), and symmetric difference (^). These have\nequivalent method forms too, like .union(), .intersection(), etc. Here’s a\nquick example:\nset1 ={1,2,3,4}\nset2 ={3,4,5,6}\n# Union – combines all unique elements\nprint(set1 | set2) # {1, 2, 3, 4, 5, 6}\nprint(set1.union(set2)) # same result\n# Intersection – common elements\nprint(set1 & set2) # {3, 4}\n"
+    },
+    {
+        "page": 43,
+        "text": "Key Properties of Sets:\nUnordered: No indexing or slicing.\nUnique Elements: Duplicates are automatically removed.\nMutable: You can add or remove elements.\nDictionary and Dictionary Methods\nA dictionary in Python is an unordered, mutable, and key-value pair collection. It\nallows efficient data retrieval and modification. Dictionaries in Python are ordered\nas of Python 3.7\nCreating a Dictionary:\nprint(set1.intersection(set2))# same result\n# Difference – in set1 but not in set2\nprint(set1 - set2) # {1, 2}\nprint(set1.difference(set2)) # same result\n# Symmetric Difference – in either set, but not both\nprint(set1 ^ set2) # {1, 2, 5, 6}\nprint(set1.symmetric_difference(set2))# same result\n• \n• \n• \n# Empty dictionary\nempty_dict ={}\n# Dictionary with key-value pairs\nstudent ={\n\"name\":\"Alice\",\n\"age\":25,\n\"grade\":\"A\"\n}\n# Using dict() constructor\nperson =dict(name=\"John\", age=30, city=\"New York\")\n"
+    },
+    {
+        "page": 44,
+        "text": "Accessing Dictionary Elements\nCommon Dictionary Methods\nMethod Description Example\nkeys() Returns all keys in the\ndictionary. student.keys()\nvalues() Returns all values in\nthe dictionary. student.values()\nitems() Returns key-value pairs\nas tuples. student.items()\nget(key,\ndefault)\nReturns value for key,\nor default if key not\nfound.\nstudent.get(\"age\", 0)\nupdate(dict2) Merges dict2 into\nthe dictionary.\nstudent.update({\"age\":\n26})\npop(key,\ndefault)\nRemoves key and\nreturns its value (or \ndefault if key not\nfound).\nstudent.pop(\"grade\")\npopitem()\nRemoves and returns\nthe last inserted key-\nvalue pair.\nstudent.popitem()\n# Using keys\nprint(student[\"name\"]) # Alice\n# Using get() (avoids KeyError if key doesn't exist)\nprint(student.get(\"age\")) # 25\nprint(student.get(\"height\",\"Not Found\")) # Default value\n"
+    },
+    {
+        "page": 45,
+        "text": "Method Description Example\nsetdefault(key,\ndefault)\nReturns value for key,\nelse sets it to \ndefault.\nstudent.setdefault(\"city\",\n\"Unknown\")\nclear() Removes all items from\nthe dictionary. student.clear()\ncopy() Returns a shallow copy\nof the dictionary. new_dict = student.copy()\nExample Usage:\nstudent ={\"name\":\"Alice\",\"age\":25,\"grade\":\"A\"}\n# Adding a new key-value pair\nstudent[\"city\"]=\"New York\"\n# Updating an existing value\nstudent[\"age\"]=26\n# Removing an item\nstudent.pop(\"grade\")\n# Iterating over a dictionary\nfor key, value in student.items():\nprint(key,\":\", value)\n# Output:\n# name : Alice\n# age : 26\n# city : New York\n"
+    },
+    {
+        "page": 46,
+        "text": "Dictionary Comprehension:\nKey Properties of Dictionaries:\nUnordered (Python 3.6+ maintains insertion order).\nKeys must be unique and immutable (e.g., strings, numbers, tuples).\nValues can be mutable and of any type.\nFile Handling in Python\nFile handling allows Python programs to read, write, and manipulate files stored\non disk. Python provides built-in functions for working with files.\nOpening a File\nPython uses the open() function to open a file.\nSyntax\nfilename → The name of the file to open.\nmode → Specifies how the file should be opened.\nFile Modes\nMode Description\n'r' Read (default) – Opens file for reading, raises an\nerror if file does not exist.\n# Creating a dictionary using comprehension\nsquares ={x: x**2for x inrange(1,6)}\nprint(squares) # {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}\n• \n• \n• \nfile=open(\"filename\", mode)\n• \n• \n"
+    },
+    {
+        "page": 47,
+        "text": "Mode Description\n'w' Write – Opens file for writing, creates a new file if\nnot found, and overwrites existing content.\n'a'\nAppend – Opens file for writing, creates a new file if\nnot found, and appends content instead of\noverwriting.\n'x' Create – Creates a new file, but fails if the file\nalready exists.\n'b' Binary mode – Used with rb, wb, ab, etc., for\nworking with non-text files (e.g., images, PDFs).\n't' Text mode (default) – Used for text files (e.g., rt, \nwt).\nReading Files\nUsing read() – Read Entire File\nUsing readline() – Read Line by Line\nfile=open(\"example.txt\",\"r\")\ncontent =file.read()\nprint(content)\nfile.close() # Always close the file after use\nfile=open(\"example.txt\",\"r\")\nline1 =file.readline() # Reads first line\nprint(line1)\nfile.close()\n"
+    },
+    {
+        "page": 48,
+        "text": "Using readlines() – Read All Lines as List\nWriting to Files\nUsing write() – Overwrites Existing Content\nUsing writelines() – Write Multiple Lines\nAppending to a File\nThe a (append) mode is used to add content to an existing file without erasing\nprevious data.\nfile=open(\"example.txt\",\"r\")\nlines =file.readlines() # Reads all lines into a list\nprint(lines)\nfile.close()\nfile=open(\"example.txt\",\"w\") # Opens file in write mode\nfile.write(\"Hello, World!\") # Writes content\nfile.close()\nlines =[\"Hello\\n\",\"Welcome to Python\\n\",\"File Handling\\n\"]\nfile=open(\"example.txt\",\"w\")\nfile.writelines(lines) # Writes multiple lines\nfile.close()\nfile=open(\"example.txt\",\"a\")\nfile.write(\"\\nThis is an additional line.\")\nfile.close()\n"
+    },
+    {
+        "page": 49,
+        "text": "Using with Statement (Best Practice)\nUsing with open() ensures the file is automatically closed after execution.\nChecking if a File Exists\nUse the os module to check if a file exists before opening it.\nDeleting a File\nUse the os module to delete a file.\nwithopen(\"example.txt\",\"r\")asfile:\n    content =file.read()\nprint(content) # No need to manually close the file\nimport os\nif os.path.exists(\"example.txt\"):\nprint(\"File exists!\")\nelse:\nprint(\"File not found!\")\nimport os\nif os.path.exists(\"example.txt\"):\n    os.remove(\"example.txt\")\nprint(\"File deleted.\")\nelse:\nprint(\"File does not exist.\")\n"
+    },
+    {
+        "page": 50,
+        "text": "Working with Binary Files\nBinary files (.jpg, .png, .pdf, etc.) should be opened in binary mode ('b').\nReading a Binary File\nWriting to a Binary File\nSummary of File Operations\nOperation Description Example\nOpen file Open a file file = open(\"example.txt\",\n\"r\")\nRead file Read all content file.read()\nRead line Read one line file.readline()\nRead lines Read all lines into listfile.readlines()\nWrite file Write content\n(overwrite) file.write(\"Hello\")\nAppend file Add content to the\nend file.write(\"\\nMore text\")\nos.path.exists(\"file.txt\")\nwithopen(\"image.jpg\",\"rb\")asfile:\n    data =file.read()\nprint(data) # Outputs binary content\nwithopen(\"new_image.jpg\",\"wb\")asfile:\nfile.write(data) # Writes binary content to a new file\n"
+    }
+]

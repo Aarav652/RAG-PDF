@@ -1,0 +1,42 @@
+[
+    {
+        "page": 381,
+        "text": "Jinja2 Templating in Flask\nWhat is Jinja2?\nJinja2 is the templating engine used by Flask. It allows you to embed Python-like\nlogic inside your HTML templates. This is useful when you want to:\nDisplay variables (like model predictions or user input)\nLoop through lists (like rows in a DataFrame)\nUse conditions (like showing a message only when needed)\nPassing Variables from Flask to Templates\nIn your Flask route, use render_template() and pass variables like this:\nHere, prediction is a variable you can use inside index.html.\nUsing Variables in HTML\nInside your HTML template (index.html), use double curly braces {{ }} to\ndisplay variables:\n• \n• \n• \nfrom flask import Flask, render_template\napp = Flask(__name__)\n@app.route('/')\ndefhome():\n    result =\"Prediction: 42\"\nreturn render_template('index.html', prediction=result)"
+    },
+    {
+        "page": 382,
+        "text": "Control Structures\nIf Statements\nFor Loops\nYou can loop through a list or dictionary:\nIn your Flask route:\n<!DOCTYPE html>\n<html>\n<head>\n<title>Result</title>\n</head>\n<body>\n<h1>Model Output</h1>\n<p>{{ prediction }}</p>\n</body>\n</html>\n{%if prediction %}\n<p>Result:{{ prediction }}</p>\n{%else%}\n<p>No result available.</p>\n{% endif %}\n<ul>\n{%for item in items %}\n<li>{{ item }}</li>\n{% endfor %}\n</ul>"
+    },
+    {
+        "page": 383,
+        "text": "Escaping Output\nJinja2 automatically escapes variables to prevent HTML injection. If you trust the\nvariable and want to allow raw HTML, use |safe:\nSummary\nUse render_template() to pass variables from Flask to HTML\nUse {{ variable }} to display data\nUse {% ... %} for control structures like loops and conditionals\nJinja2 makes it easy to combine logic and layout for dynamic pages\n@app.route('/list')\ndefshow_list():\nreturn render_template('list.html', items=['Apple','Banana','Cherry'])\n<p>{{ some_html | safe }}</p>\n• \n• \n• \n• "
+    },
+    {
+        "page": 384,
+        "text": "Template Inheritance in Flask (Jinja2)\nWhat is Template Inheritance?\nWhen building web apps, many pages share a common layout — for example, a\nheader, footer, or navigation bar. Instead of repeating this code in every file, Jinja2\nallows you to define a base template that other templates can extend.\nThis keeps your code cleaner and easier to maintain.\nStep 1: Create a Base Template\nCreate a file called base.html inside your templates/ folder.\n{% block title %} and {% block content %} are placeholders that child\ntemplates can fill.\n<!DOCTYPE html>\n<html>\n<head>\n<title>{% block title %}My App{% endblock %}</title>\n</head>\n<body>\n<header>\n<h1>My Flask App</h1>\n</header>\n<main>\n{% block content %}{% endblock %}\n</main>\n</body>\n</html>\n• "
+    },
+    {
+        "page": 385,
+        "text": "Step 2: Extend the Base Template\nCreate another HTML file, e.g. index.html, that extends the base template:\nFlask Route Example\nFolder Structure\nSummary\nCreate a base.html with {% block %} sections\n{% extends \"base.html\"%}\n{% block title %}Home Page{% endblock %}\n{% block content %}\n<p>Welcome to the homepage.</p>\n{% endblock %}\nfrom flask import Flask, render_template\napp = Flask(__name__)\n@app.route('/')\ndefhome():\nreturn render_template('index.html')\nmy_app/\n├── app.py\n├── templates/\n│   ├── base.html\n│   └── index.html\n• "
+    },
+    {
+        "page": 386,
+        "text": "Use {% extends \"base.html\" %} in child templates\nThis avoids repetition and keeps your HTML organized\nTemplate inheritance is useful as your app grows and you start creating multiple\npages that share the same layout.\n• \n• "
+    },
+    {
+        "page": 387,
+        "text": "Message Flashing in Flask\nWhat Is Flashing?\nFlashing is a way to send temporary messages from the backend (Flask) to the\nfrontend (HTML). These messages are usually used for:\nStatus updates (e.g., “Prediction complete”)\nError messages (e.g., “Invalid input”)\nNotifications (e.g., “File uploaded successfully”)\nFlashed messages are stored in the session and automatically cleared after being\ndisplayed.\nStep 1: Set a Secret Key\nFlashing uses Flask’s session, so you must set a secret key:\nStep 2: Flash a Message in Your Route\nUse flash() to send a message:\n• \n• \n• \nfrom flask import Flask\napp = Flask(__name__)\napp.secret_key ='your_secret_key'\nfrom flask import flash, redirect, render_template, request\n@app.route('/predict', methods=['POST'])\ndefpredict():\n    feature = request.form.get('feature1')"
+    },
+    {
+        "page": 388,
+        "text": "flash('message') stores the message\nredirect('/') sends the user back to a route where the message will be\ndisplayed\nStep 3: Display Flashed Messages in the Template\nIn your base or main template (e.g. index.html or base.html):\nThis block retrieves all flashed messages and displays them in a list. You can style\nthem with CSS as needed.\nSummary\nUse flash('your message') to send a message\nUse get_flashed_messages() in your template to retrieve and display them\nUseful for alerts, validation feedback, and user notifications\nifnot feature:\n        flash('Please enter a value')\nreturn redirect('/')\n# process prediction here\n    flash('Prediction complete')\nreturn redirect('/')\n• \n• \n{%with messages = get_flashed_messages()%}\n{%if messages %}\n<ul>\n{%for msg in messages %}\n<li>{{ msg }}</li>\n{% endfor %}\n</ul>\n{% endif %}\n{% endwith %}\n• \n• \n• "
+    },
+    {
+        "page": 389,
+        "text": "Creating an API Using jsonify in Flask\nWhat Is an API?\nAn API (Application Programming Interface) allows other programs (like a frontend,\nscript, or another server) to communicate with your Flask app using structured data\n—typically JSON.\nThis is useful when: - You want to expose your ML model as a service - You want\nother tools to send input and receive predictions\nWhat Is jsonify?\nFlask’s jsonify() function converts Python dictionaries or lists into properly\nformatted JSON responses.\nExample: Basic API Endpoint\nfrom flask import Flask, request, jsonify\napp = Flask(__name__)\n@app.route('/api/predict', methods=['GET'])\ndefpredict():\n    value = request.args.get('value')\nif value isNone:\nreturn jsonify({'error':'Missing input'}),400\n# Simulated prediction (replace with actual model call)\n    result =int(value)*2"
+    },
+    {
+        "page": 390,
+        "text": "How to Call It\nVisit this in your browser or use a tool like Postman or curl:\nResponse:\nReturning Error Codes\nYou can return custom status codes with jsonify():\nThis helps the client understand what went wrong.\nSummary\nUse jsonify() to return JSON from your Flask routes\nIdeal for serving ML model outputs or exposing data\nCombine with request.args (GET) or request.json (POST) for flexible input\nhandling\nreturn jsonify({\n'input': value,\n'prediction': result\n})\nhttp://localhost:5000/api/predict?value=7\n{\n\"input\":\"7\",\n\"prediction\":14\n}\nreturn jsonify({'error':'Invalid input'}),400\n• \n• \n• "
+    }
+]
